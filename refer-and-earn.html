@@ -1,165 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Refer & Earn - Earn up to ₹10,933 | Public Portal</title>
   <meta name="description" content="Invite friends to Public Portal and earn wallet rewards on every approved lead. Track earnings and referral status in real-time.">
   <meta name="keywords" content="refer and earn, referral program, invite friends, earn money, wallet rewards, public portal">
+  
   <link rel="canonical" href="https://portal-one-silk.vercel.app/refer-and-earn.html">
-  <meta property="og:title" content="Refer & Earn | Public Portal">
+  <link rel="icon" href="/favicon.png">
+  <meta property="og:title" content="Refer &amp; Earn | Public Portal">
   <meta property="og:description" content="Invite friends and earn up to ₹10,933.">
+  <meta property="og:url" content="https://portal-one-silk.vercel.app/refer-and-earn.html">
   <meta property="og:type" content="website">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; }
-    .app-navbar { background: #0f172a; color: white; padding: 8px 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 1000; }
-    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .nav-logo a { display: flex; align-items: center; text-decoration: none; color: white; }
-    .nav-logo img { border-radius: 8px; margin-right: 10px; }
-    .nav-logo span { font-weight: 800; font-size: 18px; }
-    .nav-links { display: flex; gap: 20px; align-items: center; }
-    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 6px; transition: background 0.2s; }
-    .nav-links a:hover { background: rgba(255,255,255,0.1); color: white; }
-    .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .search-form { display: flex; align-items: center; background: rgba(255,255,255,0.15); border-radius: 8px; padding: 4px 8px; }
-    .search-form input { background: transparent; border: none; padding: 6px 8px; color: white; outline: none; font-size: 13px; width: 160px; }
-    .search-form input::placeholder { color: rgba(255,255,255,0.5); }
-    .search-form button { background: transparent; border: none; color: rgba(255,255,255,0.7); cursor: pointer; font-size: 16px; padding: 4px 6px; }
-    .nav-icons { display: flex; align-items: center; gap: 8px; }
-    .lang-btn { background: transparent; border: none; color: white; font-size: 18px; cursor: pointer; padding: 4px; }
-    .language-dropdown { position: relative; display: inline-block; }
-    .lang-options { display: none; position: absolute; right: 0; background: #1e293b; min-width: 120px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); border-radius: 6px; padding: 6px 0; z-index: 999; }
-    .language-dropdown:hover .lang-options { display: block; }
-    .lang-options a { display: block; color: white; padding: 6px 16px; text-decoration: none; font-size: 13px; }
-    .lang-options a:hover { background: rgba(255,255,255,0.1); }
-    .theme-toggle { color: white; text-decoration: none; font-size: 18px; padding: 4px; }
-    .signin-btn { background: #2563eb; color: white; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13px; transition: background 0.2s; white-space: nowrap; }
-    .signin-btn:hover { background: #1d4ed8; }
-    .nav-mobile-toggle { display: none; }
-    .nav-mobile-toggle button { background: transparent; border: none; color: white; font-size: 24px; cursor: pointer; }
-    .container { max-width: 800px; margin: 0 auto; padding: 30px 20px; }
-    .header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; padding: 40px 20px; text-align: center; border-radius: 16px; margin-bottom: 30px; }
-    .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
-    .header .breadcrumb { font-size: 14px; color: #94a3b8; margin-top: 10px; }
-    .header .breadcrumb a { color: #60a5fa; text-decoration: none; }
-    .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; border: 1px solid #e2e8f0; }
-    .card h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #0f172a; }
-    .card p { color: #475569; margin-bottom: 12px; }
-    .price-badge { display: inline-block; background: #dcfce7; color: #16a34a; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 14px; }
-    .btn-app { display: inline-block; background: #2563eb; color: white; padding: 14px 32px; border-radius: 10px; font-weight: 700; text-decoration: none; margin-top: 10px; transition: background 0.3s; }
-    .btn-app:hover { background: #1d4ed8; }
-    .btn-sm { display: inline-block; background: #2563eb; color: white; padding: 8px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 13px; transition: background 0.2s; }
-    .btn-sm:hover { background: #1d4ed8; }
-    .btn-sm.green { background: #16a34a; }
-    .btn-sm.green:hover { background: #15803d; }
-    .btn-sm.orange { background: #f97316; }
-    .btn-sm.orange:hover { background: #ea580c; }
-    .btn-sm.red { background: #dc2626; }
-    .btn-sm.red:hover { background: #b91c1c; }
-    .footer { text-align: center; padding: 20px; color: #94a3b8; font-size: 13px; border-top: 1px solid #e2e8f0; margin-top: 30px; }
-    .faq { margin-top: 20px; }
-    .faq-item { border-bottom: 1px solid #f1f5f9; padding: 12px 0; }
-    .faq-item strong { display: block; color: #0f172a; }
-    .faq-item p { margin-top: 4px; color: #64748b; font-size: 14px; }
-    .faq-item:last-child { border-bottom: none; }
-    .grid { display: grid; gap: 14px; }
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
-    .tile { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; display: block; transition: transform 0.15s, box-shadow 0.15s; }
-    .tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
-    .tile-icon { font-size: 28px; margin-bottom: 8px; }
-    .tile h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
-    .tile p { font-size: 12px; color: #64748b; margin: 0; }
-    .chip { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #eff6ff; color: #2563eb; }
-    .channel-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .channel-btns a { flex: 1; min-width: 140px; padding: 12px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 13px; border: 2px solid; background: white; text-decoration: none; transition: all 0.2s; }
-    .channel-btns .wa { color: #16a34a; border-color: #16a34a; }
-    .channel-btns .wa:hover { background: #16a34a; color: white; }
-    .channel-btns .tg { color: #0088cc; border-color: #0088cc; }
-    .channel-btns .tg:hover { background: #0088cc; color: white; }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .filter-chip { background: white; border: 1px solid #e2e8f0; padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; color: #475569; }
-    .filter-chip.active, .filter-chip:hover { background: #2563eb; color: white; border-color: #2563eb; }
-    .disclaimer-banner { background: #b91c1c; color: white; padding: 10px 16px; text-align: center; font-size: 11px; font-weight: 600; border-radius: 8px; margin-bottom: 16px; }
-    .promo-banner { background: linear-gradient(135deg, #0039A6, #0056D2, #2196F3); border-radius: 20px; padding: 24px; color: white; margin-bottom: 20px; }
-    .promo-banner h2 { font-size: 22px; margin-bottom: 4px; color: white; }
-    .promo-banner .earn { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin: 6px 0; }
-    .promo-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .promo-actions a { flex: 1; min-width: 130px; padding: 11px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 13px; text-decoration: none; }
-    .promo-actions .primary { background: white; color: #0056D2; }
-    .promo-actions .secondary { background: rgba(255,255,255,0.18); color: white; }
-    .stat-bar { display: flex; justify-content: space-around; background: white; border-radius: 12px; padding: 14px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
-    .stat-bar .stat { text-align: center; min-width: 70px; }
-    .stat-bar .stat .val { font-size: 17px; font-weight: 900; color: #0f172a; }
-    .stat-bar .stat .lbl { font-size: 10px; color: #64748b; margin-top: 2px; }
-    .stat-bar .stat.green .val { color: #16a34a; }
-    .stat-bar .stat.orange .val { color: #f97316; }
-    .stat-bar .stat.red .val { color: #dc2626; }
-    .step-card { text-align: center; }
-    .step-num { font-size: 36px; font-weight: 800; color: #2563eb; line-height: 1; }
-    @media (max-width: 768px) {
-      .app-navbar { padding: 8px 15px; }
-      .nav-links { display: none; flex-direction: column; width: 100%; background: #0f172a; padding: 10px 0; }
-      .nav-links.active { display: flex; }
-      .nav-links a { padding: 8px 0; width: 100%; text-align: center; }
-      .nav-actions { display: none; }
-      .nav-mobile-toggle { display: block; }
-      .search-form input { width: 120px; }
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      .header h1 { font-size: 24px; }
-    }
-  </style>
+  <meta property="og:site_name" content="Public Portal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Refer &amp; Earn | Public Portal">
+  <meta name="twitter:description" content="Invite friends and earn up to ₹10,933.">
+  
+  <script>(function(){try{var v=localStorage.getItem('flutter.user_theme_mode');document.documentElement.setAttribute('data-theme',v==='true'?'dark':'light');}catch(e){}})();</script>
+  <link rel="stylesheet" href="/pp-site.css?v=1795422127546">
 </head>
 <body>
   
-  <header class="app-navbar">
-    <div class="nav-container">
-      <div class="nav-logo">
-        <a href="https://portal-one-silk.vercel.app/">
-          <img src="https://portal-one-silk.vercel.app/assets/images/app_logo.png" alt="Public Portal" height="34">
-          <span>Public Portal</span>
-        </a>
-      </div>
-      <nav class="nav-links">
-        <a href="https://portal-one-silk.vercel.app/">Home</a>
-        <a href="https://portal-one-silk.vercel.app/#categories">Categories</a>
-        <a href="https://portal-one-silk.vercel.app/#earnings">Earnings</a>
-        <a href="https://portal-one-silk.vercel.app/#about">About Us</a>
-        <a href="https://portal-one-silk.vercel.app/#pricing">Price Chart</a>
+  <header class="pp-nav">
+    <div class="pp-nav-row">
+      <a class="pp-logo" href="/">
+        <span class="pp-logo-box"><img src="/assets/assets/images/app_logo.png" alt="Public Portal" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/icons/Icon-192.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"><span class="pp-logo-fb">P</span></span>
+        <span>Public Portal</span>
+      </a>
+      <nav class="pp-links">
+        <a href="/">Home</a>
+        <div class="pp-dd"><button type="button" class="pp-dd-btn">Categories ▾</button><div class="pp-dd-menu" id="ppCatMenu"><a class="pp-dd-all" href="/categories.html">📂 All Categories</a></div></div>
+        <div class="pp-dd"><button type="button" class="pp-dd-btn">Earnings ▾</button><div class="pp-dd-menu" id="ppEarnMenu"><a class="pp-dd-all" href="/refer-and-earn.html">💰 Refer &amp; Earn</a></div></div>
+        <a href="/about.html">About Us</a>
+        <a href="/price-chart.html">Price Chart</a>
+        <a href="/sitemap.html">Sitemap</a>
       </nav>
-      <div class="nav-actions">
-        <form action="https://portal-one-silk.vercel.app/search.html" method="get" class="search-form">
-          <input type="text" name="q" placeholder="Search services..." aria-label="Search">
-          <button type="submit">🔍</button>
-        </form>
-        <div class="nav-icons">
-          <div class="language-dropdown">
-            <button class="lang-btn" aria-label="Change Language">🌐</button>
-            <div class="lang-options">
-              <a href="https://portal-one-silk.vercel.app/?lang=en">English</a>
-              <a href="https://portal-one-silk.vercel.app/?lang=hi">हिंदी</a>
-              <a href="https://portal-one-silk.vercel.app/?lang=mr">मराठी</a>
-              <a href="https://portal-one-silk.vercel.app/?lang=ur">اردو</a>
-            </div>
+      <div class="pp-actions">
+        <a class="pp-ico" href="/notifications.html" aria-label="Notifications">🔔<span class="pp-dot"></span></a>
+        <button type="button" class="pp-ico" id="ppSearchToggle" aria-label="Search">🔍</button>
+        <div class="pp-lang">
+          <button type="button" class="pp-ico pp-lang-btn" aria-label="Change Language">🌐</button>
+          <div class="pp-lang-menu">
+            <a href="/?lang=en">English</a>
+            <a href="/?lang=hi">हिंदी</a>
+            <a href="/?lang=mr">मराठी</a>
+            <a href="/?lang=ur">اردو</a>
           </div>
-          <a href="https://portal-one-silk.vercel.app/" class="theme-toggle" aria-label="Toggle Theme">☀️</a>
         </div>
-        <a href="https://portal-one-silk.vercel.app/" class="signin-btn">Sign In</a>
+        <button type="button" class="pp-ico" id="ppTheme" aria-label="Toggle theme">🌙</button>
+        <a id="ppSignIn" class="pp-signin pp-pending" href="/?login=1">Sign In</a>
+        <div class="pp-userwrap">
+          <button type="button" class="pp-user-btn" id="ppUserBtn" hidden><span class="pp-avatar">U</span><span class="pp-uname"></span></button>
+          <div class="pp-user-menu">
+            <div class="pp-um-head"><b data-pp="name">User</b><span data-pp="email"></span></div>
+            <a href="/profile.html">👤 My Profile</a>
+            <a href="/">📊 Open Dashboard</a>
+            <a href="/job-alerts.html">💼 Job Alerts</a>
+            <a href="/refer-and-earn.html">💰 Refer &amp; Earn</a>
+          </div>
+        </div>
       </div>
-      <div class="nav-mobile-toggle">
-        <button onclick="document.querySelector('.nav-links').classList.toggle('active');" aria-label="Menu">☰</button>
+    </div>
+    <div class="pp-searchbar" id="ppSearchBar" hidden>
+      <div class="pp-searchbox">
+        <input id="ppSearchInput" class="pp-input" type="search" autocomplete="off" placeholder="Search services, tools, earning offers..." aria-label="Search">
+        <div class="pp-suggest" id="ppSuggest" hidden></div>
       </div>
     </div>
   </header>
-  
 
-  <div class="container">
+  <main class="container">
+    
+    
     <div class="header">
-      <div class="breadcrumb"><a href="https://portal-one-silk.vercel.app/">Home</a> › Refer & Earn</div>
-      <h1>💰 Refer & Earn</h1>
+      <div class="breadcrumb"><a href="/">Home</a> › Refer &amp; Earn</div>
+      <h1>💰 Refer &amp; Earn</h1>
       <p style="color:#94a3b8;margin-top:8px;">Invite friends, earn rewards</p>
+      
     </div>
 
     <div class="disclaimer-banner">
@@ -167,45 +86,55 @@
     </div>
 
     <div class="promo-banner">
-      <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-bottom:4px;">🏦 Public Portal - Refer & Earn</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-bottom:4px;">🏦 Public Portal - Refer &amp; Earn</div>
       <h2>Earn up to ₹10,933</h2>
       <p style="color:rgba(255,255,255,0.7);font-size:12px;margin:0;">29 active services available</p>
       <div class="promo-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.publicportal.gms" target="_blank" class="primary">💰 My Earnings</a>
-        <a href="https://play.google.com/store/apps/details?id=com.publicportal.gms" target="_blank" class="secondary">🎯 Track Lead</a>
+        <a href="/" class="primary">💰 My Earnings</a>
+        <a href="/" class="secondary">🎯 Track Lead</a>
       </div>
     </div>
 
-    <h2 style="font-size:20px;font-weight:700;margin:24px 0 16px;color:#0f172a;">How It Works</h2>
+    <h2 class="h2-title">How It Works</h2>
     <div class="grid grid-3" style="margin-bottom:24px;">
     <div class="card step-card">
       <div class="step-num">1</div>
-      <h3 style="font-size:16px;font-weight:700;margin:8px 0;color:#0f172a;">Share Your Link</h3>
-      <p style="font-size:13px;color:#64748b;margin:0;">Invite friends using our referral service links.</p>
+      <h3 style="font-size:16px;font-weight:700;margin:8px 0;color:var(--heading);">Share Your Link</h3>
+      <p style="font-size:13px;margin:0;">Invite friends using our referral service links.</p>
     </div>
   
     <div class="card step-card">
       <div class="step-num">2</div>
-      <h3 style="font-size:16px;font-weight:700;margin:8px 0;color:#0f172a;">Friend Applies</h3>
-      <p style="font-size:13px;color:#64748b;margin:0;">Your friend completes the service using your link.</p>
+      <h3 style="font-size:16px;font-weight:700;margin:8px 0;color:var(--heading);">Friend Applies</h3>
+      <p style="font-size:13px;margin:0;">Your friend completes the service using your link.</p>
     </div>
   
     <div class="card step-card">
       <div class="step-num">3</div>
-      <h3 style="font-size:16px;font-weight:700;margin:8px 0;color:#0f172a;">Earn Payout</h3>
-      <p style="font-size:13px;color:#64748b;margin:0;">Track your lead — get paid when approved!</p>
+      <h3 style="font-size:16px;font-weight:700;margin:8px 0;color:var(--heading);">Earn Payout</h3>
+      <p style="font-size:13px;margin:0;">Track your lead — get paid when approved!</p>
     </div>
   </div>
 
-    <h2 style="font-size:20px;font-weight:700;margin:24px 0 16px;color:#0f172a;">📋 Available Referral Services</h2>
+    <h2 class="h2-title">📋 Available Referral Services</h2>
+    <div class="filter-bar"><button type="button" class="filter-chip active" data-pp-cat="All">All</button><button type="button" class="filter-chip " data-pp-cat="Instant Deals" data-slug="instant-deals">Instant Deals</button><button type="button" class="filter-chip " data-pp-cat="UPI Payment Apps" data-slug="upi-payment-apps">UPI Payment Apps</button><button type="button" class="filter-chip " data-pp-cat="Bank Accounts" data-slug="bank-accounts">Bank Accounts</button><button type="button" class="filter-chip " data-pp-cat="Car" data-slug="car">Car</button><button type="button" class="filter-chip " data-pp-cat="Shopping" data-slug="shopping">Shopping</button><button type="button" class="filter-chip " data-pp-cat="Ride" data-slug="ride">Ride</button></div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Gro Score</h3>
+      <div class="card" data-pp-item data-cat="Instant Deals" data-search="gro score instant deals 🚨 loan or credit card getting rejected?
+
+find out the exact reason — and get approved next time! ✅
+
+✨ just ₹9 for 3 days — no documents, no income proof, no branch visit
+
+📊 understand your full credit report in plain language
+🤖 chat with arjun 24×7 — your personal credit coach
+📧 one-click email to bank/bureau — dispute, noc, closure letter
+📝 one-click complaint — in proper rbi format, instantly">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Gro Score</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Instant Deals</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">🚨 Loan or credit card getting rejected?
+        <p style="font-size:13px;">🚨 Loan or credit card getting rejected?
 
 Find out the exact reason — and get approved next time! ✅
 
@@ -213,109 +142,127 @@ Find out the exact reason — and get approved next time! ✅
 
 📊...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Gro%20Score*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%9A%A8%20Loan%20or%20credit%20card%20getting%20rejected%3F%0D%0A%0D%0AFind%20out%20the%20exact%20reason%20%E2%80%94%20and%20get%20approved%20next%20time!%20%E2%9C%85%0D%0A%0D%0A%E2%9C%A8%20Just%20%E2%82%B99%20for%203%20days%20%E2%80%94%20no%20documents%2C%20no%20income%20proof%2C%20no%20branch%20visit%0D%0A%0D%0A%F0%9F%93%8A%20Understand%20your%20full%20Credit%20Report%20in%20plain%20language%0D%0A%F0%9F%A4%96%20Chat%20with%20Arjun%2024%C3%977%20%E2%80%94%20your%20personal%20credit%20coach%0D%0A%F0%9F%93%A7%20One-click%20email%20to%20Bank%2FBureau%20%E2%80%94%20dispute%2C%20NOC%2C%20closure%20letter%0D%0A%F0%9F%93%9D%20One-click%20complaint%20%E2%80%94%20in%20proper%20RBI%20format%2C%20instantly%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fgroscore.in%2Frefer%3Fgp%3D6JLZ3372%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://groscore.in/refer?gp=6JLZ3372" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/gro-score.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Gro%20Score*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%9A%A8%20Loan%20or%20credit%20card%20getting%20rejected%3F%0D%0A%0D%0AFind%20out%20the%20exact%20reason%20%E2%80%94%20and%20get%20approved%20next%20time!%20%E2%9C%85%0D%0A%0D%0A%E2%9C%A8%20Just%20%E2%82%B99%20for%203%20days%20%E2%80%94%20no%20documents%2C%20no%20income%20proof%2C%20no%20branch%20visit%0D%0A%0D%0A%F0%9F%93%8A%20Understand%20your%20full%20Credit%20Report%20in%20plain%20language%0D%0A%F0%9F%A4%96%20Chat%20with%20Arjun%2024%C3%977%20%E2%80%94%20your%20personal%20credit%20coach%0D%0A%F0%9F%93%A7%20One-click%20email%20to%20Bank%2FBureau%20%E2%80%94%20dispute%2C%20NOC%2C%20closure%20letter%0D%0A%F0%9F%93%9D%20One-click%20complaint%20%E2%80%94%20in%20proper%20RBI%20format%2C%20instantly%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fgro-score.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Navi UPI Pay App</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="navi upi pay app upi payment apps navi ek digital financial services app hai jisme upi payments, money transfer, loans, insurance aur investment related features available hote hain. ye app simple interface aur fast digital services ke liye popular ho raha hai. users iske through direct bank account se upi payments aur bill payments kar sakte hain.
+
+navi ka focus quick financial services aur easy digital experience par hota hai, isliye beginners bhi easily use kar sakte hain.">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Navi UPI Pay App</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹49</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹49</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Navi ek digital financial services app hai jisme UPI payments, money transfer, loans, insurance aur investment related features available hote hain. Ye app simple interface aur fas...</p>
+        <p style="font-size:13px;">Navi ek digital financial services app hai jisme UPI payments, money transfer, loans, insurance aur investment related features available hote hain. Ye app simple interface aur fas...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Navi%20UPI%20Pay%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B949%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Navi%20ek%20digital%20financial%20services%20app%20hai%20jisme%20UPI%20payments%2C%20money%20transfer%2C%20loans%2C%20insurance%20aur%20investment%20related%20features%20available%20hote%20hain.%20Ye%20app%20simple%20interface%20aur%20fast%20digital%20services%20ke%20liye%20popular%20ho%20raha%20hai.%20Users%20iske%20through%20direct%20bank%20account%20se%20UPI%20payments%20aur%20bill%20payments%20kar%20sakte%20hain.%0A%0ANavi%20ka%20focus%20quick%20financial%20services%20aur%20easy%20digital%20experience%20par%20hota%20hai%2C%20isliye%20beginners%20bhi%20easily%20use%20kar%20sakte%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fr.navi.com%2FCQCnYB%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://r.navi.com/CQCnYB" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/navi-upi-pay-app.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Navi%20UPI%20Pay%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B949%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Navi%20ek%20digital%20financial%20services%20app%20hai%20jisme%20UPI%20payments%2C%20money%20transfer%2C%20loans%2C%20insurance%20aur%20investment%20related%20features%20available%20hote%20hain.%20Ye%20app%20simple%20interface%20aur%20fast%20digital%20services%20ke%20liye%20popular%20ho%20raha%20hai.%20Users%20iske%20through%20direct%20bank%20account%20se%20UPI%20payments%20aur%20bill%20payments%20kar%20sakte%20hain.%0A%0ANavi%20ka%20focus%20quick%20financial%20services%20aur%20easy%20digital%20experience%20par%20hota%20hai%2C%20isliye%20beginners%20bhi%20easily%20use%20kar%20sakte%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fnavi-upi-pay-app.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">CRED UPI Payment App</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="cred upi payment app upi payment apps cred ek premium financial app hai jo mainly credit card bill payment aur rewards system ke liye popular hai. is app ke through users apne credit card bills pay kar sakte hain, spending track kar sakte hain aur rewards earn kar sakte hain. cred ka focus high credit score users par hota hai aur app me premium offers aur cashback features bhi milte hain.
+
+isme upi payments, rent payment, utility bills aur selected financial services bhi available hain.">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">CRED UPI Payment App</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹150</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹150</span>
         </div>
-        <p style="font-size:13px;color:#475569;">CRED ek premium financial app hai jo mainly credit card bill payment aur rewards system ke liye popular hai. Is app ke through users apne credit card bills pay kar sakte hain, spen...</p>
+        <p style="font-size:13px;">CRED ek premium financial app hai jo mainly credit card bill payment aur rewards system ke liye popular hai. Is app ke through users apne credit card bills pay kar sakte hain, spen...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*CRED%20UPI%20Payment%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9150%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20CRED%20ek%20premium%20financial%20app%20hai%20jo%20mainly%20credit%20card%20bill%20payment%20aur%20rewards%20system%20ke%20liye%20popular%20hai.%20Is%20app%20ke%20through%20users%20apne%20credit%20card%20bills%20pay%20kar%20sakte%20hain%2C%20spending%20track%20kar%20sakte%20hain%20aur%20rewards%20earn%20kar%20sakte%20hain.%20CRED%20ka%20focus%20high%20credit%20score%20users%20par%20hota%20hai%20aur%20app%20me%20premium%20offers%20aur%20cashback%20features%20bhi%20milte%20hain.%0A%0AIsme%20UPI%20payments%2C%20rent%20payment%2C%20utility%20bills%20aur%20selected%20financial%20services%20bhi%20available%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fapp.cred.club%2FspQx%2Fytuy8pt2.%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://app.cred.club/spQx/ytuy8pt2." target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/cred-upi-payment-app.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*CRED%20UPI%20Payment%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9150%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20CRED%20ek%20premium%20financial%20app%20hai%20jo%20mainly%20credit%20card%20bill%20payment%20aur%20rewards%20system%20ke%20liye%20popular%20hai.%20Is%20app%20ke%20through%20users%20apne%20credit%20card%20bills%20pay%20kar%20sakte%20hain%2C%20spending%20track%20kar%20sakte%20hain%20aur%20rewards%20earn%20kar%20sakte%20hain.%20CRED%20ka%20focus%20high%20credit%20score%20users%20par%20hota%20hai%20aur%20app%20me%20premium%20offers%20aur%20cashback%20features%20bhi%20milte%20hain.%0A%0AIsme%20UPI%20payments%2C%20rent%20payment%2C%20utility%20bills%20aur%20selected%20financial%20services%20bhi%20available%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fcred-upi-payment-app.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Google Pay Invite</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="google pay invite upi payment apps google pay ek secure upi payment app hai jiske through users direct bank account se money transfer, recharge, bill payment aur online payments kar sakte hain. ye app simple interface aur fast transactions ke liye kaafi popular hai. google pay almost har indian bank ke saath work karta hai aur qr code payments bhi support karta hai.
+
+ye app especially un users ke liye useful hai jo easy aur clean digital payment experience chahte hain.">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Google Pay Invite</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹79</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹79</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Google Pay ek secure UPI payment app hai jiske through users direct bank account se money transfer, recharge, bill payment aur online payments kar sakte hain. Ye app simple interfa...</p>
+        <p style="font-size:13px;">Google Pay ek secure UPI payment app hai jiske through users direct bank account se money transfer, recharge, bill payment aur online payments kar sakte hain. Ye app simple interfa...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Google%20Pay%20Invite*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B979%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Google%20Pay%20ek%20secure%20UPI%20payment%20app%20hai%20jiske%20through%20users%20direct%20bank%20account%20se%20money%20transfer%2C%20recharge%2C%20bill%20payment%20aur%20online%20payments%20kar%20sakte%20hain.%20Ye%20app%20simple%20interface%20aur%20fast%20transactions%20ke%20liye%20kaafi%20popular%20hai.%20Google%20Pay%20almost%20har%20Indian%20bank%20ke%20saath%20work%20karta%20hai%20aur%20QR%20code%20payments%20bhi%20support%20karta%20hai.%0A%0AYe%20app%20especially%20un%20users%20ke%20liye%20useful%20hai%20jo%20easy%20aur%20clean%20digital%20payment%20experience%20chahte%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fgpay.app.goo.gl%2Finvite-n6vw3v%20to%20enjoy%20your%20reward.%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://gpay.app.goo.gl/invite-n6vw3v to enjoy your reward." target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/google-pay-invite.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Google%20Pay%20Invite*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B979%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Google%20Pay%20ek%20secure%20UPI%20payment%20app%20hai%20jiske%20through%20users%20direct%20bank%20account%20se%20money%20transfer%2C%20recharge%2C%20bill%20payment%20aur%20online%20payments%20kar%20sakte%20hain.%20Ye%20app%20simple%20interface%20aur%20fast%20transactions%20ke%20liye%20kaafi%20popular%20hai.%20Google%20Pay%20almost%20har%20Indian%20bank%20ke%20saath%20work%20karta%20hai%20aur%20QR%20code%20payments%20bhi%20support%20karta%20hai.%0A%0AYe%20app%20especially%20un%20users%20ke%20liye%20useful%20hai%20jo%20easy%20aur%20clean%20digital%20payment%20experience%20chahte%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fgoogle-pay-invite.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Airtel Payment Bank</h3>
+      <div class="card" data-pp-item data-cat="Bank Accounts" data-search="airtel payment bank bank accounts airtel payments bank zero balance account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. ye account mainly mobile-based banking aur fast digital transactions ke liye bana hai. account ko airtel thanks app ya nearest airtel banking point se minutes me open kiya ja sakta hai.
+
+ye account daily online payments, recharge, bill payment, upi aur money transfer ke liye kaafi useful hai. payments bank hone ki wajah se ye loans ya credit cards provide nahi karta, lekin fast digital banking features deta hai.">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Airtel Payment Bank</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Bank Accounts</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹140</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹140</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Airtel Payments Bank Zero Balance Account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. Ye account mainly mobile-based banking aur fast dig...</p>
+        <p style="font-size:13px;">Airtel Payments Bank Zero Balance Account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. Ye account mainly mobile-based banking aur fast dig...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Payment%20Bank*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9140%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Airtel%20Payments%20Bank%20Zero%20Balance%20Account%20ek%20digital%20savings%20account%20hai%20jisme%20minimum%20balance%20maintain%20karna%20zaroori%20nahi%20hota.%20Ye%20account%20mainly%20mobile-based%20banking%20aur%20fast%20digital%20transactions%20ke%20liye%20bana%20hai.%20Account%20ko%20Airtel%20Thanks%20App%20ya%20nearest%20Airtel%20Banking%20Point%20se%20minutes%20me%20open%20kiya%20ja%20sakta%20hai.%0A%0AYe%20account%20daily%20online%20payments%2C%20recharge%2C%20bill%20payment%2C%20UPI%20aur%20money%20transfer%20ke%20liye%20kaafi%20useful%20hai.%20Payments%20bank%20hone%20ki%20wajah%20se%20ye%20loans%20ya%20credit%20cards%20provide%20nahi%20karta%2C%20lekin%20fast%20digital%20banking%20features%20deta%20hai.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DT1JINHdyYkc5cEU3K29jaTlRMzIrUT09%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://leads.banksathi.com/?h=T1JINHdyYkc5cEU3K29jaTlRMzIrUT09" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/airtel-payment-bank.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Payment%20Bank*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9140%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Airtel%20Payments%20Bank%20Zero%20Balance%20Account%20ek%20digital%20savings%20account%20hai%20jisme%20minimum%20balance%20maintain%20karna%20zaroori%20nahi%20hota.%20Ye%20account%20mainly%20mobile-based%20banking%20aur%20fast%20digital%20transactions%20ke%20liye%20bana%20hai.%20Account%20ko%20Airtel%20Thanks%20App%20ya%20nearest%20Airtel%20Banking%20Point%20se%20minutes%20me%20open%20kiya%20ja%20sakta%20hai.%0A%0AYe%20account%20daily%20online%20payments%2C%20recharge%2C%20bill%20payment%2C%20UPI%20aur%20money%20transfer%20ke%20liye%20kaafi%20useful%20hai.%20Payments%20bank%20hone%20ki%20wajah%20se%20ye%20loans%20ya%20credit%20cards%20provide%20nahi%20karta%2C%20lekin%20fast%20digital%20banking%20features%20deta%20hai.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fairtel-payment-bank.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Paytm App</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="paytm app upi payment apps paytm ek popular digital payment aur financial services app hai jiske through users upi payments, mobile recharge, electricity bill payment, ticket booking, fastag recharge aur online shopping payments kar sakte hain. ye app wallet aur bank linked upi dono support karta hai, isliye daily transactions ke liye kaafi useful hai.
+
+paytm ka use small shops se lekar online businesses tak bahut zyada hota hai kyunki isme qr payments aur business payment features bhi available hain.">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Paytm App</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Paytm ek popular digital payment aur financial services app hai jiske through users UPI payments, mobile recharge, electricity bill payment, ticket booking, FASTag recharge aur onl...</p>
+        <p style="font-size:13px;">Paytm ek popular digital payment aur financial services app hai jiske through users UPI payments, mobile recharge, electricity bill payment, ticket booking, FASTag recharge aur onl...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Paytm%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Paytm%20ek%20popular%20digital%20payment%20aur%20financial%20services%20app%20hai%20jiske%20through%20users%20UPI%20payments%2C%20mobile%20recharge%2C%20electricity%20bill%20payment%2C%20ticket%20booking%2C%20FASTag%20recharge%20aur%20online%20shopping%20payments%20kar%20sakte%20hain.%20Ye%20app%20wallet%20aur%20bank%20linked%20UPI%20dono%20support%20karta%20hai%2C%20isliye%20daily%20transactions%20ke%20liye%20kaafi%20useful%20hai.%0A%0APaytm%20ka%20use%20small%20shops%20se%20lekar%20online%20businesses%20tak%20bahut%20zyada%20hota%20hai%20kyunki%20isme%20QR%20payments%20aur%20business%20payment%20features%20bhi%20available%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fp.paytm.me%2FxCTH%2Faktbwll0%3Futmt%3D061021%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://p.paytm.me/xCTH/aktbwll0?utmt=061021" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/paytm-app.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Paytm%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Paytm%20ek%20popular%20digital%20payment%20aur%20financial%20services%20app%20hai%20jiske%20through%20users%20UPI%20payments%2C%20mobile%20recharge%2C%20electricity%20bill%20payment%2C%20ticket%20booking%2C%20FASTag%20recharge%20aur%20online%20shopping%20payments%20kar%20sakte%20hain.%20Ye%20app%20wallet%20aur%20bank%20linked%20UPI%20dono%20support%20karta%20hai%2C%20isliye%20daily%20transactions%20ke%20liye%20kaafi%20useful%20hai.%0A%0APaytm%20ka%20use%20small%20shops%20se%20lekar%20online%20businesses%20tak%20bahut%20zyada%20hota%20hai%20kyunki%20isme%20QR%20payments%20aur%20business%20payment%20features%20bhi%20available%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fpaytm-app.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">super.money</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="super.money upi payment apps super.money ek upi-based digital payment app hai jo fast money transfer, qr payments aur reward-focused features provide karta hai. ye app simple upi experience ke saath cashback aur rewards ecosystem par focus karta hai. iske through users bank account directly link karke secure digital transactions kar sakte hain.
+
+ye app especially un users ko target karta hai jo daily upi payments ke saath extra rewards aur earning opportunities bhi dekhte hain.">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">super.money</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹50</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹50</span>
         </div>
-        <p style="font-size:13px;color:#475569;">super.money ek UPI-based digital payment app hai jo fast money transfer, QR payments aur reward-focused features provide karta hai. Ye app simple UPI experience ke saath cashback a...</p>
+        <p style="font-size:13px;">super.money ek UPI-based digital payment app hai jo fast money transfer, QR payments aur reward-focused features provide karta hai. Ye app simple UPI experience ke saath cashback a...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*super.money*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B950%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20super.money%20ek%20UPI-based%20digital%20payment%20app%20hai%20jo%20fast%20money%20transfer%2C%20QR%20payments%20aur%20reward-focused%20features%20provide%20karta%20hai.%20Ye%20app%20simple%20UPI%20experience%20ke%20saath%20cashback%20aur%20rewards%20ecosystem%20par%20focus%20karta%20hai.%20Iske%20through%20users%20bank%20account%20directly%20link%20karke%20secure%20digital%20transactions%20kar%20sakte%20hain.%0A%0AYe%20app%20especially%20un%20users%20ko%20target%20karta%20hai%20jo%20daily%20UPI%20payments%20ke%20saath%20extra%20rewards%20aur%20earning%20opportunities%20bhi%20dekhte%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Flink.super.money%2FbyPvhU2vcXb%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://link.super.money/byPvhU2vcXb" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/supermoney.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*super.money*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B950%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20super.money%20ek%20UPI-based%20digital%20payment%20app%20hai%20jo%20fast%20money%20transfer%2C%20QR%20payments%20aur%20reward-focused%20features%20provide%20karta%20hai.%20Ye%20app%20simple%20UPI%20experience%20ke%20saath%20cashback%20aur%20rewards%20ecosystem%20par%20focus%20karta%20hai.%20Iske%20through%20users%20bank%20account%20directly%20link%20karke%20secure%20digital%20transactions%20kar%20sakte%20hain.%0A%0AYe%20app%20especially%20un%20users%20ko%20target%20karta%20hai%20jo%20daily%20UPI%20payments%20ke%20saath%20extra%20rewards%20aur%20earning%20opportunities%20bhi%20dekhte%20hain.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fsupermoney.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Google Pay Welcome Back Invite</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="google pay welcome back invite upi payment apps if you don&#39;t use google pay since last 6 month then use this apply now and get 10 rupees form public portal app">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Google Pay Welcome Back Invite</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹10</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹10</span>
         </div>
-        <p style="font-size:13px;color:#475569;">if you don&#39;t use Google pay since last 6 month then use this apply now and get 10 rupees form Public Portal App</p>
+        <p style="font-size:13px;">if you don&#39;t use Google pay since last 6 month then use this apply now and get 10 rupees form Public Portal App</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Google%20Pay%20Welcome%20Back%20Invite*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B910%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20if%20you%20don't%20use%20Google%20pay%20since%20last%206%20month%20then%20use%20this%20apply%20now%20and%20get%2010%20rupees%20form%20Public%20Portal%20App%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fgpay.app.goo.gl%2Finvite-n6vw3v%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://gpay.app.goo.gl/invite-n6vw3v" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/google-pay-welcome-back-invite.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Google%20Pay%20Welcome%20Back%20Invite*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B910%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20if%20you%20don't%20use%20Google%20pay%20since%20last%206%20month%20then%20use%20this%20apply%20now%20and%20get%2010%20rupees%20form%20Public%20Portal%20App%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fgoogle-pay-welcome-back-invite.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Airtel Prepaid</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="airtel prepaid upi payment apps i’ve got you a gift - ₹50 off 🎁 
+
+use my referral link u.airtel.in/jyj8f4,  and save ₹50 when you join. 
+
+enjoy a seamless network experience with airtel prepaid. 
+
+get home delivery of sim at no extra cost. grab it now!">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Airtel Prepaid</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹50</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹50</span>
         </div>
-        <p style="font-size:13px;color:#475569;">I’ve got you a gift - ₹50 off 🎁 
+        <p style="font-size:13px;">I’ve got you a gift - ₹50 off 🎁 
 
 Use my referral link u.airtel.in/JYj8f4,  and save ₹50 when you join. 
 
@@ -323,36 +270,48 @@ Enjoy a seamless network experience with Airtel Prepaid.
 
 Get home deliv...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Prepaid*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B950%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B950%20off%20%F0%9F%8E%81%20%0A%0AUse%20my%20referral%20link%20u.airtel.in%2FJYj8f4%2C%20%20and%20save%20%E2%82%B950%20when%20you%20join.%20%0A%0AEnjoy%20a%20seamless%20network%20experience%20with%20Airtel%20Prepaid.%20%0A%0AGet%20home%20delivery%20of%20SIM%20at%20no%20extra%20cost.%20Grab%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20u.airtel.in%2FJYj8f4%2C%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="u.airtel.in/JYj8f4," target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/airtel-prepaid.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Prepaid*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B950%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B950%20off%20%F0%9F%8E%81%20%0A%0AUse%20my%20referral%20link%20u.airtel.in%2FJYj8f4%2C%20%20and%20save%20%E2%82%B950%20when%20you%20join.%20%0A%0AEnjoy%20a%20seamless%20network%20experience%20with%20Airtel%20Prepaid.%20%0A%0AGet%20home%20delivery%20of%20SIM%20at%20no%20extra%20cost.%20Grab%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fairtel-prepaid.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Super.Money Invite Any</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="super.money invite any upi payment apps hey! been using super.money lately — *pretty smooth for upi*.
+
+they’ve got a small *welcome perk: ₹15 cash* 🎁 after your first payment.
+
+thought i’d share 🙂
+https://link.super.money/zsgclkvbrzb">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Super.Money Invite Any</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹15</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹15</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Hey! Been using super.money lately — *pretty smooth for UPI*.
+        <p style="font-size:13px;">Hey! Been using super.money lately — *pretty smooth for UPI*.
 
 They’ve got a small *welcome perk: ₹15 cash* 🎁 after your first payment.
 
 Thought I’d share 🙂
 https://link.super.mo...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Super.Money%20Invite%20Any*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B915%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Hey!%20Been%20using%20super.money%20lately%20%E2%80%94%20*pretty%20smooth%20for%20UPI*.%0A%0AThey%E2%80%99ve%20got%20a%20small%20*welcome%20perk%3A%20%E2%82%B915%20cash*%20%F0%9F%8E%81%20after%20your%20first%20payment.%0A%0AThought%20I%E2%80%99d%20share%20%F0%9F%99%82%0Ahttps%3A%2F%2Flink.super.money%2FZsgcLKVBRZb%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Flink.super.money%2FZsgcLKVBRZb%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://link.super.money/ZsgcLKVBRZb" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/supermoney-invite-any.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Super.Money%20Invite%20Any*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B915%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Hey!%20Been%20using%20super.money%20lately%20%E2%80%94%20*pretty%20smooth%20for%20UPI*.%0A%0AThey%E2%80%99ve%20got%20a%20small%20*welcome%20perk%3A%20%E2%82%B915%20cash*%20%F0%9F%8E%81%20after%20your%20first%20payment.%0A%0AThought%20I%E2%80%99d%20share%20%F0%9F%99%82%0Ahttps%3A%2F%2Flink.super.money%2FZsgcLKVBRZb%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fsupermoney-invite-any.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Vi Prepaid</h3>
+      <div class="card" data-pp-item data-cat="Instant Deals" data-search="vi prepaid instant deals 🔥 vi prepaid - best deal alert! 🔥
+
+✅ high-speed 5g/4g data
+✅ unlimited calling + sms
+✅ ott benefits (movies &amp; tv)
+✅ affordable plans, something for everyone
+
+if you&#39;re thinking of switching networks, give vi a try — you can keep your same number (via mnp). 👍">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Vi Prepaid</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Instant Deals</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹150</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹150</span>
         </div>
-        <p style="font-size:13px;color:#475569;">🔥 Vi Prepaid - Best Deal Alert! 🔥
+        <p style="font-size:13px;">🔥 Vi Prepaid - Best Deal Alert! 🔥
 
 ✅ High-speed 5G/4G data
 ✅ Unlimited calling + SMS
@@ -361,52 +320,82 @@ https://link.super.mo...</p>
 
 If you&#39;re thi...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Vi%20Prepaid*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9150%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%94%A5%20Vi%20Prepaid%20-%20Best%20Deal%20Alert!%20%F0%9F%94%A5%0D%0A%0D%0A%E2%9C%85%20High-speed%205G%2F4G%20data%0D%0A%E2%9C%85%20Unlimited%20calling%20%2B%20SMS%0D%0A%E2%9C%85%20OTT%20benefits%20(Movies%20%26%20TV)%0D%0A%E2%9C%85%20Affordable%20plans%2C%20something%20for%20everyone%0D%0A%0D%0AIf%20you're%20thinking%20of%20switching%20networks%2C%20give%20Vi%20a%20try%20%E2%80%94%20you%20can%20keep%20your%20same%20number%20(via%20MNP).%20%F0%9F%91%8D%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fsales.gromo.in%2Fvf%2FLa9ZuQxlkM%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://sales.gromo.in/vf/La9ZuQxlkM" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/vi-prepaid.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Vi%20Prepaid*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9150%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%94%A5%20Vi%20Prepaid%20-%20Best%20Deal%20Alert!%20%F0%9F%94%A5%0D%0A%0D%0A%E2%9C%85%20High-speed%205G%2F4G%20data%0D%0A%E2%9C%85%20Unlimited%20calling%20%2B%20SMS%0D%0A%E2%9C%85%20OTT%20benefits%20(Movies%20%26%20TV)%0D%0A%E2%9C%85%20Affordable%20plans%2C%20something%20for%20everyone%0D%0A%0D%0AIf%20you're%20thinking%20of%20switching%20networks%2C%20give%20Vi%20a%20try%20%E2%80%94%20you%20can%20keep%20your%20same%20number%20(via%20MNP).%20%F0%9F%91%8D%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fvi-prepaid.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Kotak 811 Saving Account (Zero Balance)</h3>
+      <div class="card" data-pp-item data-cat="Bank Accounts" data-search="kotak 811 saving account (zero balance) bank accounts 💰 *enjoy unlimited banking with kotak 811 zero balance account!* 💳
+
+✔️ zero balance savings account
+✔️ get up to ₹6000 cashback on transactions
+✔️ premium platinum debit card for exclusive benefits
+✔️ earn 7% interest on your savings
+
+🚀 bank smart, earn more!
+👉 open now
+
+t &amp; c 
+first time deposit 2500 for kotak saving account">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Kotak 811 Saving Account (Zero Balance)</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Bank Accounts</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹300</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹300</span>
         </div>
-        <p style="font-size:13px;color:#475569;">💰 *Enjoy Unlimited Banking with Kotak 811 Zero Balance Account!* 💳
+        <p style="font-size:13px;">💰 *Enjoy Unlimited Banking with Kotak 811 Zero Balance Account!* 💳
 
 ✔️ Zero Balance Savings Account
 ✔️ Get up to ₹6000 Cashback on transactions
 ✔️ Premium Platinum Debit Card...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Kotak%20811%20Saving%20Account%20(Zero%20Balance)*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9300%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%92%B0%20*Enjoy%20Unlimited%20Banking%20with%20Kotak%20811%20Zero%20Balance%20Account!*%20%F0%9F%92%B3%0D%0A%0D%0A%E2%9C%94%EF%B8%8F%20Zero%20Balance%20Savings%20Account%0D%0A%E2%9C%94%EF%B8%8F%20Get%20up%20to%20%E2%82%B96000%20Cashback%20on%20transactions%0D%0A%E2%9C%94%EF%B8%8F%20Premium%20Platinum%20Debit%20Card%20for%20exclusive%20benefits%0D%0A%E2%9C%94%EF%B8%8F%20Earn%207%25%20Interest%20on%20your%20savings%0D%0A%0D%0A%F0%9F%9A%80%20Bank%20Smart%2C%20Earn%20More!%0D%0A%F0%9F%91%89%20Open%20Now%0A%0AT%20%26%20C%20%0AFirst%20Time%20Deposit%202500%20For%20Kotak%20Saving%20Account%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DTFhtNm5ZbjhPRlZzUzB5QXEzQzFWQT09%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://leads.banksathi.com/?h=TFhtNm5ZbjhPRlZzUzB5QXEzQzFWQT09" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/kotak-811-saving-account-zero-balance.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Kotak%20811%20Saving%20Account%20(Zero%20Balance)*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9300%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%92%B0%20*Enjoy%20Unlimited%20Banking%20with%20Kotak%20811%20Zero%20Balance%20Account!*%20%F0%9F%92%B3%0D%0A%0D%0A%E2%9C%94%EF%B8%8F%20Zero%20Balance%20Savings%20Account%0D%0A%E2%9C%94%EF%B8%8F%20Get%20up%20to%20%E2%82%B96000%20Cashback%20on%20transactions%0D%0A%E2%9C%94%EF%B8%8F%20Premium%20Platinum%20Debit%20Card%20for%20exclusive%20benefits%0D%0A%E2%9C%94%EF%B8%8F%20Earn%207%25%20Interest%20on%20your%20savings%0D%0A%0D%0A%F0%9F%9A%80%20Bank%20Smart%2C%20Earn%20More!%0D%0A%F0%9F%91%89%20Open%20Now%0A%0AT%20%26%20C%20%0AFirst%20Time%20Deposit%202500%20For%20Kotak%20Saving%20Account%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fkotak-811-saving-account-zero-balance.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">DBS digibank Savings Account</h3>
+      <div class="card" data-pp-item data-cat="Bank Accounts" data-search="dbs digibank savings account bank accounts ✨ *dbs digibank savings account* – smart banking at your fingertips!
+
+📈 earn up to 5.5% p.a. on savings
+💰 ₹300 welcome cashback 
+🔄 zero-fee fund transfers – enjoy 24x7 free upi, imps, neft, and rtgs
+📊 invest in mutual funds with no fees
+💳 quick loans &amp; health insurance access
+account balance maintan 10,000 rupees is not zero balance account">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">DBS digibank Savings Account</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Bank Accounts</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">✨ *DBS digibank Savings Account* – Smart Banking at Your Fingertips!
+        <p style="font-size:13px;">✨ *DBS digibank Savings Account* – Smart Banking at Your Fingertips!
 
 📈 Earn up to 5.5% p.a. on Savings
 💰 ₹300 Welcome Cashback 
 🔄 Zero-Fee Fund Transfers – Enjoy 24x7 free ...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*DBS%20digibank%20Savings%20Account*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%E2%9C%A8%20*DBS%20digibank%20Savings%20Account*%20%E2%80%93%20Smart%20Banking%20at%20Your%20Fingertips!%0D%0A%0D%0A%F0%9F%93%88%20Earn%20up%20to%205.5%25%20p.a.%20on%20Savings%0D%0A%F0%9F%92%B0%20%E2%82%B9300%20Welcome%20Cashback%20%0D%0A%F0%9F%94%84%20Zero-Fee%20Fund%20Transfers%20%E2%80%93%20Enjoy%2024x7%20free%20UPI%2C%20IMPS%2C%20NEFT%2C%20and%20RTGS%0D%0A%F0%9F%93%8A%20Invest%20in%20Mutual%20Funds%20with%20No%20Fees%0D%0A%F0%9F%92%B3%20Quick%20Loans%20%26%20Health%20Insurance%20Access%0D%0AAccount%20Balance%20Maintan%2010%2C000%20Rupees%20is%20not%20zero%20balance%20account%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DM2NYcUl4dWJ0RnJrWlhzQ2wwWlhWdz09%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://leads.banksathi.com/?h=M2NYcUl4dWJ0RnJrWlhzQ2wwWlhWdz09" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/dbs-digibank-savings-account.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*DBS%20digibank%20Savings%20Account*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%E2%9C%A8%20*DBS%20digibank%20Savings%20Account*%20%E2%80%93%20Smart%20Banking%20at%20Your%20Fingertips!%0D%0A%0D%0A%F0%9F%93%88%20Earn%20up%20to%205.5%25%20p.a.%20on%20Savings%0D%0A%F0%9F%92%B0%20%E2%82%B9300%20Welcome%20Cashback%20%0D%0A%F0%9F%94%84%20Zero-Fee%20Fund%20Transfers%20%E2%80%93%20Enjoy%2024x7%20free%20UPI%2C%20IMPS%2C%20NEFT%2C%20and%20RTGS%0D%0A%F0%9F%93%8A%20Invest%20in%20Mutual%20Funds%20with%20No%20Fees%0D%0A%F0%9F%92%B3%20Quick%20Loans%20%26%20Health%20Insurance%20Access%0D%0AAccount%20Balance%20Maintan%2010%2C000%20Rupees%20is%20not%20zero%20balance%20account%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fdbs-digibank-savings-account.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Nissan Magnite</h3>
+      <div class="card" data-pp-item data-cat="Car" data-search="nissan magnite car 🚗 *introducing the bold &amp; smart nissan magnite*
+
+✨ eye-catching suv design
+⚡ turbocharged performance
+📱 smart connected features
+🛡️ advanced safety
+
+🎁 exchange benefits up to ₹55,000
+💰 price starts at ₹5.62 lakh
+
+experience the perfect combination of style, power &amp; comfort.
+
+📞 book your test drive today! https://leads.banksathi.com/?h=nkdstzg1s0tsu0dsk0irnei0eupqdz09">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Nissan Magnite</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Car</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹6500</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹6500</span>
         </div>
-        <p style="font-size:13px;color:#475569;">🚗 *Introducing the Bold &amp; Smart Nissan Magnite*
+        <p style="font-size:13px;">🚗 *Introducing the Bold &amp; Smart Nissan Magnite*
 
 ✨ Eye-catching SUV design
 ⚡ Turbocharged performance
@@ -415,183 +404,269 @@ If you&#39;re thi...</p>
 
 🎁 Exchange benefits ...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Nissan%20Magnite*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Car%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B96500%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%9A%97%20*Introducing%20the%20Bold%20%26%20Smart%20Nissan%20Magnite*%0D%0A%0D%0A%E2%9C%A8%20Eye-catching%20SUV%20design%0D%0A%E2%9A%A1%20Turbocharged%20performance%0D%0A%F0%9F%93%B1%20Smart%20connected%20features%0D%0A%F0%9F%9B%A1%EF%B8%8F%20Advanced%20safety%0D%0A%0D%0A%F0%9F%8E%81%20Exchange%20benefits%20up%20to%20%E2%82%B955%2C000%0D%0A%F0%9F%92%B0%20Price%20starts%20at%20%E2%82%B95.62%20Lakh%0D%0A%0D%0AExperience%20the%20perfect%20combination%20of%20style%2C%20power%20%26%20comfort.%0D%0A%0D%0A%F0%9F%93%9E%20Book%20your%20test%20drive%20today!%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DNkdsTzg1S0tSU0dsK0IrNEI0eUpQdz09%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DNkdsTzg1S0tSU0dsK0IrNEI0eUpQdz09%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://leads.banksathi.com/?h=NkdsTzg1S0tSU0dsK0IrNEI0eUpQdz09" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/nissan-magnite.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Nissan%20Magnite*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Car%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B96500%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%9A%97%20*Introducing%20the%20Bold%20%26%20Smart%20Nissan%20Magnite*%0D%0A%0D%0A%E2%9C%A8%20Eye-catching%20SUV%20design%0D%0A%E2%9A%A1%20Turbocharged%20performance%0D%0A%F0%9F%93%B1%20Smart%20connected%20features%0D%0A%F0%9F%9B%A1%EF%B8%8F%20Advanced%20safety%0D%0A%0D%0A%F0%9F%8E%81%20Exchange%20benefits%20up%20to%20%E2%82%B955%2C000%0D%0A%F0%9F%92%B0%20Price%20starts%20at%20%E2%82%B95.62%20Lakh%0D%0A%0D%0AExperience%20the%20perfect%20combination%20of%20style%2C%20power%20%26%20comfort.%0D%0A%0D%0A%F0%9F%93%9E%20Book%20your%20test%20drive%20today!%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DNkdsTzg1S0tSU0dsK0IrNEI0eUpQdz09%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fnissan-magnite.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Airtel DTH</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="airtel dth upi payment apps i’ve got you a gift - ₹200 off🎁 
+
+use my referral link u.airtel.in/ofjk7f,  and save ₹200 when you join. 
+
+experience the world of entertainment with airtel digital tv &amp; get over 650 + hd &amp; sd channels 
+
+get home delivery at no extra cost 
+go for it now!">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Airtel DTH</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹200</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹200</span>
         </div>
-        <p style="font-size:13px;color:#475569;">I’ve got you a gift - ₹200 off🎁 
+        <p style="font-size:13px;">I’ve got you a gift - ₹200 off🎁 
 
 Use my referral link u.airtel.in/OfJk7f,  and save ₹200 when you join. 
 
 Experience the world of entertainment with Airtel Digital TV &amp; get over ...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20DTH*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B9200%20off%F0%9F%8E%81%20%0A%0AUse%20my%20referral%20link%20u.airtel.in%2FOfJk7f%2C%20%20and%20save%20%E2%82%B9200%20when%20you%20join.%20%0A%0AExperience%20the%20world%20of%20entertainment%20with%20Airtel%20Digital%20TV%20%26%20get%20over%20650%20%2B%20HD%20%26%20SD%20channels%20%0A%0AGet%20home%20delivery%20at%20no%20extra%20cost%20%0AGo%20for%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20u.airtel.in%2FOfJk7f%2C%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="u.airtel.in/OfJk7f," target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/airtel-dth.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20DTH*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B9200%20off%F0%9F%8E%81%20%0A%0AUse%20my%20referral%20link%20u.airtel.in%2FOfJk7f%2C%20%20and%20save%20%E2%82%B9200%20when%20you%20join.%20%0A%0AExperience%20the%20world%20of%20entertainment%20with%20Airtel%20Digital%20TV%20%26%20get%20over%20650%20%2B%20HD%20%26%20SD%20channels%20%0A%0AGet%20home%20delivery%20at%20no%20extra%20cost%20%0AGo%20for%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fairtel-dth.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">BHIM</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="bhim upi payment apps bhim (bharat interface for money) ek official upi payment app hai jo national payments corporation of india (npci) dwara develop ki gayi hai. is app ke through users direct bank-to-bank money transfer, recharge, bill payment aur qr code payments kar sakte hain.
+
+bhim ka main focus simple, secure aur direct upi transactions provide karna hai. ye lightweight aur easy-to-use app hai jo almost sabhi major indian banks ko support karta hai.
+
+hi, i just invited you to use the bhim app!
+
+step1: use my link to download the app
+step2: register using your mobile number and link your bank account. use code &#39;ziafiq&#39;
+step3: set upi pin.don&#39;t have a debit card? set it up with your aadhaar card.
+step4: start making 24x7 instant upi payments for money transfers, recharges, bill payments &amp; more.
+
+it&#39;s 100% safe &amp; secure.
+
+download the app now. -  https://bhimnpci.page.link/app">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">BHIM</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">BHIM (Bharat Interface for Money) ek official UPI payment app hai jo National Payments Corporation of India (NPCI) dwara develop ki gayi hai. Is app ke through users direct bank-to...</p>
+        <p style="font-size:13px;">BHIM (Bharat Interface for Money) ek official UPI payment app hai jo National Payments Corporation of India (NPCI) dwara develop ki gayi hai. Is app ke through users direct bank-to...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*BHIM*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20BHIM%20(Bharat%20Interface%20for%20Money)%20ek%20official%20UPI%20payment%20app%20hai%20jo%20National%20Payments%20Corporation%20of%20India%20(NPCI)%20dwara%20develop%20ki%20gayi%20hai.%20Is%20app%20ke%20through%20users%20direct%20bank-to-bank%20money%20transfer%2C%20recharge%2C%20bill%20payment%20aur%20QR%20code%20payments%20kar%20sakte%20hain.%0A%0ABHIM%20ka%20main%20focus%20simple%2C%20secure%20aur%20direct%20UPI%20transactions%20provide%20karna%20hai.%20Ye%20lightweight%20aur%20easy-to-use%20app%20hai%20jo%20almost%20sabhi%20major%20Indian%20banks%20ko%20support%20karta%20hai.%0A%0AHi%2C%20I%20just%20invited%20you%20to%20use%20the%20BHIM%20app!%0A%0AStep1%3A%20Use%20my%20link%20to%20download%20the%20app%0AStep2%3A%20Register%20using%20your%20mobile%20number%20and%20link%20your%20bank%20account.%20Use%20code%20'ZIaFiq'%0AStep3%3A%20Set%20UPI%20PIN.Don't%20have%20a%20Debit%20Card%3F%20Set%20it%20up%20with%20your%20Aadhaar%20Card.%0AStep4%3A%20Start%20making%2024x7%20instant%20UPI%20payments%20for%20money%20transfers%2C%20recharges%2C%20bill%20payments%20%26%20more.%0A%0AIt's%20100%25%20safe%20%26%20secure.%0A%0ADownload%20the%20app%20now.%20-%20%20https%3A%2F%2Fbhimnpci.page.link%2Fapp%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fbhimnpci.page.link%2Fapp%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://bhimnpci.page.link/app" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/bhim.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*BHIM*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20BHIM%20(Bharat%20Interface%20for%20Money)%20ek%20official%20UPI%20payment%20app%20hai%20jo%20National%20Payments%20Corporation%20of%20India%20(NPCI)%20dwara%20develop%20ki%20gayi%20hai.%20Is%20app%20ke%20through%20users%20direct%20bank-to-bank%20money%20transfer%2C%20recharge%2C%20bill%20payment%20aur%20QR%20code%20payments%20kar%20sakte%20hain.%0A%0ABHIM%20ka%20main%20focus%20simple%2C%20secure%20aur%20direct%20UPI%20transactions%20provide%20karna%20hai.%20Ye%20lightweight%20aur%20easy-to-use%20app%20hai%20jo%20almost%20sabhi%20major%20Indian%20banks%20ko%20support%20karta%20hai.%0A%0AHi%2C%20I%20just%20invited%20you%20to%20use%20the%20BHIM%20app!%0A%0AStep1%3A%20Use%20my%20link%20to%20download%20the%20app%0AStep2%3A%20Register%20using%20your%20mobile%20number%20and%20link%20your%20bank%20account.%20Use%20code%20'ZIaFiq'%0AStep3%3A%20Set%20UPI%20PIN.Don't%20have%20a%20Debit%20Card%3F%20Set%20it%20up%20with%20your%20Aadhaar%20Card.%0AStep4%3A%20Start%20making%2024x7%20instant%20UPI%20payments%20for%20money%20transfers%2C%20recharges%2C%20bill%20payments%20%26%20more.%0A%0AIt's%20100%25%20safe%20%26%20secure.%0A%0ADownload%20the%20app%20now.%20-%20%20https%3A%2F%2Fbhimnpci.page.link%2Fapp%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fbhim.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">PhonePe</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="phonepe upi payment apps phonepe ek popular upi payment app hai jiske through users money transfer, mobile recharge, electricity bill payment, gas bill, dth recharge, fastag recharge, insurance payment aur online shopping payments kar sakte hain. ye app direct bank account se linked hota hai aur fast secure digital transactions provide karta hai.
+
+phonepe india me sabse zyada use hone wali upi apps me se ek hai aur almost har qr code payment support karta hai.">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">PhonePe</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">PhonePe ek popular UPI payment app hai jiske through users money transfer, mobile recharge, electricity bill payment, gas bill, DTH recharge, FASTag recharge, insurance payment aur...</p>
+        <p style="font-size:13px;">PhonePe ek popular UPI payment app hai jiske through users money transfer, mobile recharge, electricity bill payment, gas bill, DTH recharge, FASTag recharge, insurance payment aur...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*PhonePe*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20PhonePe%20ek%20popular%20UPI%20payment%20app%20hai%20jiske%20through%20users%20money%20transfer%2C%20mobile%20recharge%2C%20electricity%20bill%20payment%2C%20gas%20bill%2C%20DTH%20recharge%2C%20FASTag%20recharge%2C%20insurance%20payment%20aur%20online%20shopping%20payments%20kar%20sakte%20hain.%20Ye%20app%20direct%20bank%20account%20se%20linked%20hota%20hai%20aur%20fast%20secure%20digital%20transactions%20provide%20karta%20hai.%0A%0APhonePe%20India%20me%20sabse%20zyada%20use%20hone%20wali%20UPI%20apps%20me%20se%20ek%20hai%20aur%20almost%20har%20QR%20code%20payment%20support%20karta%20hai.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fphon.pe%2Fx1r7cbpq%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://phon.pe/x1r7cbpq" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/phonepe.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*PhonePe*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20PhonePe%20ek%20popular%20UPI%20payment%20app%20hai%20jiske%20through%20users%20money%20transfer%2C%20mobile%20recharge%2C%20electricity%20bill%20payment%2C%20gas%20bill%2C%20DTH%20recharge%2C%20FASTag%20recharge%2C%20insurance%20payment%20aur%20online%20shopping%20payments%20kar%20sakte%20hain.%20Ye%20app%20direct%20bank%20account%20se%20linked%20hota%20hai%20aur%20fast%20secure%20digital%20transactions%20provide%20karta%20hai.%0A%0APhonePe%20India%20me%20sabse%20zyada%20use%20hone%20wali%20UPI%20apps%20me%20se%20ek%20hai%20aur%20almost%20har%20QR%20code%20payment%20support%20karta%20hai.%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fphonepe.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Equitas Small Finance Bank Zero Balance Account</h3>
+      <div class="card" data-pp-item data-cat="Bank Accounts" data-search="equitas small finance bank zero balance account bank accounts equitas zero balance account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. ye account mainly easy banking, fast online opening, aur daily transactions ke liye design kiya gaya hai. isme mobile banking, upi aur debit card jaise modern banking features milte hain.
+
+ye account students, salaried users, freelancers, shop owners aur normal banking users ke liye useful hai jo bina balance penalty ke account use karna chahte hain.
+
+*more than lights and crackers, it’s the joy of watching your savings sparkle.* ✨
+
+✔️ 7%* interest p.a.
+✔️ zero maintenance charges
+✔️ reward points on your debit card
+
+all it takes is a few taps on the equitas 2.0 app.
+
+open your account today">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Equitas Small Finance Bank Zero Balance Account</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Bank Accounts</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹200</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹200</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Equitas Zero Balance Account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. Ye account mainly easy banking, fast online opening, aur daily t...</p>
+        <p style="font-size:13px;">Equitas Zero Balance Account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. Ye account mainly easy banking, fast online opening, aur daily t...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Equitas%20Small%20Finance%20Bank%20Zero%20Balance%20Account*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Equitas%20Zero%20Balance%20Account%20ek%20digital%20savings%20account%20hai%20jisme%20minimum%20balance%20maintain%20karna%20zaroori%20nahi%20hota.%20Ye%20account%20mainly%20easy%20banking%2C%20fast%20online%20opening%2C%20aur%20daily%20transactions%20ke%20liye%20design%20kiya%20gaya%20hai.%20Isme%20mobile%20banking%2C%20UPI%20aur%20debit%20card%20jaise%20modern%20banking%20features%20milte%20hain.%0A%0AYe%20account%20students%2C%20salaried%20users%2C%20freelancers%2C%20shop%20owners%20aur%20normal%20banking%20users%20ke%20liye%20useful%20hai%20jo%20bina%20balance%20penalty%20ke%20account%20use%20karna%20chahte%20hain.%0A%0A*More%20than%20lights%20and%20crackers%2C%20it%E2%80%99s%20the%20joy%20of%20watching%20your%20savings%20sparkle.*%20%E2%9C%A8%0D%0A%0D%0A%E2%9C%94%EF%B8%8F%207%25*%20interest%20p.a.%0D%0A%E2%9C%94%EF%B8%8F%20Zero%20maintenance%20charges%0D%0A%E2%9C%94%EF%B8%8F%20Reward%20points%20on%20your%20debit%20card%0D%0A%0D%0AAll%20it%20takes%20is%20a%20few%20taps%20on%20the%20Equitas%202.0%20App.%0D%0A%0D%0AOpen%20your%20account%20today%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DNXZKUnhwRjlUSkxuZ1U3b0lBZnJDdz09%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://leads.banksathi.com/?h=NXZKUnhwRjlUSkxuZ1U3b0lBZnJDdz09" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/equitas-small-finance-bank-zero-balance-account.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Equitas%20Small%20Finance%20Bank%20Zero%20Balance%20Account*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Equitas%20Zero%20Balance%20Account%20ek%20digital%20savings%20account%20hai%20jisme%20minimum%20balance%20maintain%20karna%20zaroori%20nahi%20hota.%20Ye%20account%20mainly%20easy%20banking%2C%20fast%20online%20opening%2C%20aur%20daily%20transactions%20ke%20liye%20design%20kiya%20gaya%20hai.%20Isme%20mobile%20banking%2C%20UPI%20aur%20debit%20card%20jaise%20modern%20banking%20features%20milte%20hain.%0A%0AYe%20account%20students%2C%20salaried%20users%2C%20freelancers%2C%20shop%20owners%20aur%20normal%20banking%20users%20ke%20liye%20useful%20hai%20jo%20bina%20balance%20penalty%20ke%20account%20use%20karna%20chahte%20hain.%0A%0A*More%20than%20lights%20and%20crackers%2C%20it%E2%80%99s%20the%20joy%20of%20watching%20your%20savings%20sparkle.*%20%E2%9C%A8%0D%0A%0D%0A%E2%9C%94%EF%B8%8F%207%25*%20interest%20p.a.%0D%0A%E2%9C%94%EF%B8%8F%20Zero%20maintenance%20charges%0D%0A%E2%9C%94%EF%B8%8F%20Reward%20points%20on%20your%20debit%20card%0D%0A%0D%0AAll%20it%20takes%20is%20a%20few%20taps%20on%20the%20Equitas%202.0%20App.%0D%0A%0D%0AOpen%20your%20account%20today%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fequitas-small-finance-bank-zero-balance-account.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Paytm Rejoin App</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="paytm rejoin app upi payment apps hey,
+
+i am using paytm for upi, recharge and bill payments.
+
+you can sign up with my code 7276263372 and get up to ₹100 cashback plus ₹50 recharge voucher on your first upi payment of ₹10 or more. don&#39;t forget to complete the payment within 7 days.
+
+here&#39;s my link: https://p.paytm.me/xcth/aktbwll0?utmt=061021">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Paytm Rejoin App</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Hey,
+        <p style="font-size:13px;">Hey,
 
 I am using Paytm for UPI, recharge and bill payments.
 
 You can sign up with my code 7276263372 and get up to ₹100 cashback plus ₹50 Recharge voucher on your first UPI payment...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Paytm%20Rejoin%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Hey%2C%0A%0AI%20am%20using%20Paytm%20for%20UPI%2C%20recharge%20and%20bill%20payments.%0A%0AYou%20can%20sign%20up%20with%20my%20code%207276263372%20and%20get%20up%20to%20%E2%82%B9100%20cashback%20plus%20%E2%82%B950%20Recharge%20voucher%20on%20your%20first%20UPI%20payment%20of%20%E2%82%B910%20or%20more.%20Don't%20Forget%20to%20complete%20the%20payment%20within%207%20days.%0A%0AHere's%20my%20link%3A%20https%3A%2F%2Fp.paytm.me%2FxCTH%2Faktbwll0%3Futmt%3D061021%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fp.paytm.me%2FxCTH%2Faktbwll0%3Futmt%3D061021%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://p.paytm.me/xCTH/aktbwll0?utmt=061021" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/paytm-rejoin-app.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Paytm%20Rejoin%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Hey%2C%0A%0AI%20am%20using%20Paytm%20for%20UPI%2C%20recharge%20and%20bill%20payments.%0A%0AYou%20can%20sign%20up%20with%20my%20code%207276263372%20and%20get%20up%20to%20%E2%82%B9100%20cashback%20plus%20%E2%82%B950%20Recharge%20voucher%20on%20your%20first%20UPI%20payment%20of%20%E2%82%B910%20or%20more.%20Don't%20Forget%20to%20complete%20the%20payment%20within%207%20days.%0A%0AHere's%20my%20link%3A%20https%3A%2F%2Fp.paytm.me%2FxCTH%2Faktbwll0%3Futmt%3D061021%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fpaytm-rejoin-app.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Ajio Shopping App</h3>
+      <div class="card" data-pp-item data-cat="Shopping" data-search="ajio shopping app shopping get upto 100 rupees cashback on using public portal ajio refer earn program 
+
+refer &amp; earn ajio shopping app">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Ajio Shopping App</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Shopping</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">get Upto 100 rupees cashback on using public portal ajio refer earn program 
+        <p style="font-size:13px;">get Upto 100 rupees cashback on using public portal ajio refer earn program 
 
 refer &amp; earn ajio shopping app</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Ajio%20Shopping%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Shopping%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20get%20Upto%20100%20rupees%20cashback%20on%20using%20public%20portal%20ajio%20refer%20earn%20program%20%0A%0Arefer%20%26%20earn%20ajio%20shopping%20app%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fajioapps.onelink.me%2Fybtf%2F6fe2odql%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://ajioapps.onelink.me/ybtf/6fe2odql" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/ajio-shopping-app.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Ajio%20Shopping%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Shopping%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20get%20Upto%20100%20rupees%20cashback%20on%20using%20public%20portal%20ajio%20refer%20earn%20program%20%0A%0Arefer%20%26%20earn%20ajio%20shopping%20app%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fajio-shopping-app.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Kotak Mahindra Super Saving Account (Zero Balance)</h3>
+      <div class="card" data-pp-item data-cat="Bank Accounts" data-search="kotak mahindra super saving account (zero balance) bank accounts 🌟 why choose kotak 811 super savings account?
+
+💰 get up to ₹6,000 cashback on debit card spends*
+💳 free platinum debit card
+🏧 higher atm withdrawal limit – up to ₹1 lakh/day
+🛡️ insurance cover up to ₹80 lakh
+📞 dedicated customer support
+
+👉 open now">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Kotak Mahindra Super Saving Account (Zero Balance)</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Bank Accounts</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹500</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹500</span>
         </div>
-        <p style="font-size:13px;color:#475569;">🌟 Why Choose Kotak 811 Super Savings Account?
+        <p style="font-size:13px;">🌟 Why Choose Kotak 811 Super Savings Account?
 
 💰 Get up to ₹6,000 cashback on debit card spends*
 💳 Free Platinum Debit Card
 🏧 Higher ATM withdrawal limit – up to ₹1 lakh/da...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Kotak%20Mahindra%20Super%20Saving%20Account%20(Zero%20Balance)*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9500%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%8C%9F%20Why%20Choose%20Kotak%20811%20Super%20Savings%20Account%3F%0D%0A%0D%0A%F0%9F%92%B0%20Get%20up%20to%20%E2%82%B96%2C000%20cashback%20on%20debit%20card%20spends*%0D%0A%F0%9F%92%B3%20Free%20Platinum%20Debit%20Card%0D%0A%F0%9F%8F%A7%20Higher%20ATM%20withdrawal%20limit%20%E2%80%93%20up%20to%20%E2%82%B91%20lakh%2Fday%0D%0A%F0%9F%9B%A1%EF%B8%8F%20Insurance%20cover%20up%20to%20%E2%82%B980%20lakh%0D%0A%F0%9F%93%9E%20Dedicated%20customer%20support%0D%0A%0D%0A%F0%9F%91%89%20Open%20Now%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DYWNUQ2g1NzhkM05yWWl0L05kalcwQT09%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://leads.banksathi.com/?h=YWNUQ2g1NzhkM05yWWl0L05kalcwQT09" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/kotak-mahindra-super-saving-account-zero-balance.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Kotak%20Mahindra%20Super%20Saving%20Account%20(Zero%20Balance)*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9500%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%8C%9F%20Why%20Choose%20Kotak%20811%20Super%20Savings%20Account%3F%0D%0A%0D%0A%F0%9F%92%B0%20Get%20up%20to%20%E2%82%B96%2C000%20cashback%20on%20debit%20card%20spends*%0D%0A%F0%9F%92%B3%20Free%20Platinum%20Debit%20Card%0D%0A%F0%9F%8F%A7%20Higher%20ATM%20withdrawal%20limit%20%E2%80%93%20up%20to%20%E2%82%B91%20lakh%2Fday%0D%0A%F0%9F%9B%A1%EF%B8%8F%20Insurance%20cover%20up%20to%20%E2%82%B980%20lakh%0D%0A%F0%9F%93%9E%20Dedicated%20customer%20support%0D%0A%0D%0A%F0%9F%91%89%20Open%20Now%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fkotak-mahindra-super-saving-account-zero-balance.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Jio Payments Bank Zero Balance Account</h3>
+      <div class="card" data-pp-item data-cat="Bank Accounts" data-search="jio payments bank zero balance account bank accounts jio payments bank zero balance account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. ye account mainly mobile banking aur online transactions ke liye design kiya gaya hai. account ko mobile number aur aadhaar based kyc ke through easily open kiya ja sakta hai.
+
+ye account upi payments, money transfer, recharge, bill payment aur daily digital banking ke liye useful hai. jio ecosystem use karne wale users ke liye ye convenient option hai kyunki isme app-based banking features milte hain.
+
+🚀 jio payments bank is here! 🏦
+✨ smart banking. simple for you.
+experience convenient digital banking with:
+💳 easy account opening
+🔐 safe &amp; secure banking
+⚡ fast upi payments
+💰 digital savings  
+👉 open your jio payments bank account today!">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Jio Payments Bank Zero Balance Account</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Bank Accounts</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Jio Payments Bank Zero Balance Account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. Ye account mainly mobile banking aur online transactio...</p>
+        <p style="font-size:13px;">Jio Payments Bank Zero Balance Account ek digital savings account hai jisme minimum balance maintain karna zaroori nahi hota. Ye account mainly mobile banking aur online transactio...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Jio%20Payments%20Bank%20Zero%20Balance%20Account*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Jio%20Payments%20Bank%20Zero%20Balance%20Account%20ek%20digital%20savings%20account%20hai%20jisme%20minimum%20balance%20maintain%20karna%20zaroori%20nahi%20hota.%20Ye%20account%20mainly%20mobile%20banking%20aur%20online%20transactions%20ke%20liye%20design%20kiya%20gaya%20hai.%20Account%20ko%20mobile%20number%20aur%20Aadhaar%20based%20KYC%20ke%20through%20easily%20open%20kiya%20ja%20sakta%20hai.%0A%0AYe%20account%20UPI%20payments%2C%20money%20transfer%2C%20recharge%2C%20bill%20payment%20aur%20daily%20digital%20banking%20ke%20liye%20useful%20hai.%20Jio%20ecosystem%20use%20karne%20wale%20users%20ke%20liye%20ye%20convenient%20option%20hai%20kyunki%20isme%20app-based%20banking%20features%20milte%20hain.%0A%0A%F0%9F%9A%80%20Jio%20Payments%20Bank%20is%20Here!%20%F0%9F%8F%A6%0D%0A%E2%9C%A8%20Smart%20Banking.%20Simple%20for%20You.%0D%0AExperience%20convenient%20digital%20banking%20with%3A%0D%0A%F0%9F%92%B3%20Easy%20Account%20Opening%0D%0A%F0%9F%94%90%20Safe%20%26%20Secure%20Banking%0D%0A%E2%9A%A1%20Fast%20UPI%20Payments%0D%0A%F0%9F%92%B0%20Digital%20Savings%20%20%0D%0A%F0%9F%91%89%20Open%20your%20Jio%20Payments%20Bank%20account%20today!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fleads.banksathi.com%2F%3Fh%3DSTN6dHluNi94RnB4M2JzOFVFbkRldz09%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://leads.banksathi.com/?h=STN6dHluNi94RnB4M2JzOFVFbkRldz09" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/jio-payments-bank-zero-balance-account.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Jio%20Payments%20Bank%20Zero%20Balance%20Account*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Bank%20Accounts%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Jio%20Payments%20Bank%20Zero%20Balance%20Account%20ek%20digital%20savings%20account%20hai%20jisme%20minimum%20balance%20maintain%20karna%20zaroori%20nahi%20hota.%20Ye%20account%20mainly%20mobile%20banking%20aur%20online%20transactions%20ke%20liye%20design%20kiya%20gaya%20hai.%20Account%20ko%20mobile%20number%20aur%20Aadhaar%20based%20KYC%20ke%20through%20easily%20open%20kiya%20ja%20sakta%20hai.%0A%0AYe%20account%20UPI%20payments%2C%20money%20transfer%2C%20recharge%2C%20bill%20payment%20aur%20daily%20digital%20banking%20ke%20liye%20useful%20hai.%20Jio%20ecosystem%20use%20karne%20wale%20users%20ke%20liye%20ye%20convenient%20option%20hai%20kyunki%20isme%20app-based%20banking%20features%20milte%20hain.%0A%0A%F0%9F%9A%80%20Jio%20Payments%20Bank%20is%20Here!%20%F0%9F%8F%A6%0D%0A%E2%9C%A8%20Smart%20Banking.%20Simple%20for%20You.%0D%0AExperience%20convenient%20digital%20banking%20with%3A%0D%0A%F0%9F%92%B3%20Easy%20Account%20Opening%0D%0A%F0%9F%94%90%20Safe%20%26%20Secure%20Banking%0D%0A%E2%9A%A1%20Fast%20UPI%20Payments%0D%0A%F0%9F%92%B0%20Digital%20Savings%20%20%0D%0A%F0%9F%91%89%20Open%20your%20Jio%20Payments%20Bank%20account%20today!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fjio-payments-bank-zero-balance-account.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Amazon Pay</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="amazon pay upi payment apps amazon pay ek digital payment service hai jo amazon ecosystem ke andar payments aur upi transactions ke liye use hoti hai. iske through users money transfer, mobile recharge, electricity bill payment, shopping payment aur qr code payments kar sakte hain. ye directly bank account aur upi se linked hota hai.
+
+amazon shopping use karne wale users ke liye ye kaafi useful hai kyunki payments aur cashback offers directly app ecosystem me milte hain.
+
+use refer code for earning: araff2">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Amazon Pay</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹25</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹25</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Amazon Pay ek digital payment service hai jo Amazon ecosystem ke andar payments aur UPI transactions ke liye use hoti hai. Iske through users money transfer, mobile recharge, elect...</p>
+        <p style="font-size:13px;">Amazon Pay ek digital payment service hai jo Amazon ecosystem ke andar payments aur UPI transactions ke liye use hoti hai. Iske through users money transfer, mobile recharge, elect...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Amazon%20Pay*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B925%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Amazon%20Pay%20ek%20digital%20payment%20service%20hai%20jo%20Amazon%20ecosystem%20ke%20andar%20payments%20aur%20UPI%20transactions%20ke%20liye%20use%20hoti%20hai.%20Iske%20through%20users%20money%20transfer%2C%20mobile%20recharge%2C%20electricity%20bill%20payment%2C%20shopping%20payment%20aur%20QR%20code%20payments%20kar%20sakte%20hain.%20Ye%20directly%20bank%20account%20aur%20UPI%20se%20linked%20hota%20hai.%0A%0AAmazon%20shopping%20use%20karne%20wale%20users%20ke%20liye%20ye%20kaafi%20useful%20hai%20kyunki%20payments%20aur%20cashback%20offers%20directly%20app%20ecosystem%20me%20milte%20hain.%0A%0Ause%20refer%20code%20for%20earning%3A%20ARAFF2%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          
+          <a href="/refer-and-earn/amazon-pay.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Amazon%20Pay*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B925%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Amazon%20Pay%20ek%20digital%20payment%20service%20hai%20jo%20Amazon%20ecosystem%20ke%20andar%20payments%20aur%20UPI%20transactions%20ke%20liye%20use%20hoti%20hai.%20Iske%20through%20users%20money%20transfer%2C%20mobile%20recharge%2C%20electricity%20bill%20payment%2C%20shopping%20payment%20aur%20QR%20code%20payments%20kar%20sakte%20hain.%20Ye%20directly%20bank%20account%20aur%20UPI%20se%20linked%20hota%20hai.%0A%0AAmazon%20shopping%20use%20karne%20wale%20users%20ke%20liye%20ye%20kaafi%20useful%20hai%20kyunki%20payments%20aur%20cashback%20offers%20directly%20app%20ecosystem%20me%20milte%20hain.%0A%0Ause%20refer%20code%20for%20earning%3A%20ARAFF2%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Famazon-pay.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Airtel Wifi</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="airtel wifi upi payment apps ₹200 off is waiting for you 🎁
+use my referral link - u.airtel.in/8npfkl to get a new airtel wi-fi &amp; save ₹300 on your first wi-fi bill.
+
+unlock ₹100 off every month, along-with up to 1 gbps speed, unlimited wi-fi data &amp; 22+ otts.
+
+go for it now!">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Airtel Wifi</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹200</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹200</span>
         </div>
-        <p style="font-size:13px;color:#475569;">₹200 OFF is waiting for you 🎁
+        <p style="font-size:13px;">₹200 OFF is waiting for you 🎁
 Use my referral link - u.airtel.in/8nPFKL to get a new Airtel Wi-Fi &amp; save ₹300 on your first Wi-Fi bill.
 
 Unlock ₹100 off every month, along-with up...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Wifi*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%E2%82%B9200%20OFF%20is%20waiting%20for%20you%20%F0%9F%8E%81%0AUse%20my%20referral%20link%20-%20u.airtel.in%2F8nPFKL%20to%20get%20a%20new%20Airtel%20Wi-Fi%20%26%20save%20%E2%82%B9300%20on%20your%20first%20Wi-Fi%20bill.%0A%0AUnlock%20%E2%82%B9100%20off%20every%20month%2C%20along-with%20up%20to%201%20Gbps%20speed%2C%20unlimited%20Wi-Fi%20data%20%26%2022%2B%20OTTs.%0A%0AGo%20for%20it%20now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20u.airtel.in%2F8nPFKL%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="u.airtel.in/8nPFKL" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/airtel-wifi.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Wifi*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%E2%82%B9200%20OFF%20is%20waiting%20for%20you%20%F0%9F%8E%81%0AUse%20my%20referral%20link%20-%20u.airtel.in%2F8nPFKL%20to%20get%20a%20new%20Airtel%20Wi-Fi%20%26%20save%20%E2%82%B9300%20on%20your%20first%20Wi-Fi%20bill.%0A%0AUnlock%20%E2%82%B9100%20off%20every%20month%2C%20along-with%20up%20to%201%20Gbps%20speed%2C%20unlimited%20Wi-Fi%20data%20%26%2022%2B%20OTTs.%0A%0AGo%20for%20it%20now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fairtel-wifi.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Snabbit</h3>
+      <div class="card" data-pp-item data-cat="Instant Deals" data-search="snabbit instant deals 🏠 maid on leave? chores piling up?
+
+get trusted house help at your doorstep in just 10 minutes with snabbit ⚡
+
+✅ trained &amp; background-verified experts
+✅ bathroom &amp; kitchen cleaning, dishwashing, laundry, ironing
+✅ pay by the hour – book instantly or schedule ahead
+✅ trusted by 10 lakh+ families
+
+📍 available in mumbai, delhi ncr, bengaluru, pune, hyderabad &amp; more">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Snabbit</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Instant Deals</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹1000</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹1000</span>
         </div>
-        <p style="font-size:13px;color:#475569;">🏠 Maid on leave? Chores piling up?
+        <p style="font-size:13px;">🏠 Maid on leave? Chores piling up?
 
 Get trusted house help at your doorstep in just 10 minutes with Snabbit ⚡
 
 ✅ Trained &amp; background-verified experts
 ✅ Bathroom &amp; kitchen cl...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Snabbit*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B91000%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%8F%A0%20Maid%20on%20leave%3F%20Chores%20piling%20up%3F%0D%0A%0D%0AGet%20trusted%20house%20help%20at%20your%20doorstep%20in%20just%2010%20minutes%20with%20Snabbit%20%E2%9A%A1%0D%0A%0D%0A%E2%9C%85%20Trained%20%26%20background-verified%20experts%0D%0A%E2%9C%85%20Bathroom%20%26%20kitchen%20cleaning%2C%20dishwashing%2C%20laundry%2C%20ironing%0D%0A%E2%9C%85%20Pay%20by%20the%20hour%20%E2%80%93%20book%20instantly%20or%20schedule%20ahead%0D%0A%E2%9C%85%20Trusted%20by%2010%20lakh%2B%20families%0D%0A%0D%0A%F0%9F%93%8D%20Available%20in%20Mumbai%2C%20Delhi%20NCR%2C%20Bengaluru%2C%20Pune%2C%20Hyderabad%20%26%20more%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fsales.gromo.in%2Fqp%2FLa9ZuQxlkM%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://sales.gromo.in/qp/La9ZuQxlkM" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/snabbit.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Snabbit*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B91000%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20%F0%9F%8F%A0%20Maid%20on%20leave%3F%20Chores%20piling%20up%3F%0D%0A%0D%0AGet%20trusted%20house%20help%20at%20your%20doorstep%20in%20just%2010%20minutes%20with%20Snabbit%20%E2%9A%A1%0D%0A%0D%0A%E2%9C%85%20Trained%20%26%20background-verified%20experts%0D%0A%E2%9C%85%20Bathroom%20%26%20kitchen%20cleaning%2C%20dishwashing%2C%20laundry%2C%20ironing%0D%0A%E2%9C%85%20Pay%20by%20the%20hour%20%E2%80%93%20book%20instantly%20or%20schedule%20ahead%0D%0A%E2%9C%85%20Trusted%20by%2010%20lakh%2B%20families%0D%0A%0D%0A%F0%9F%93%8D%20Available%20in%20Mumbai%2C%20Delhi%20NCR%2C%20Bengaluru%2C%20Pune%2C%20Hyderabad%20%26%20more%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fsnabbit.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">LXME</h3>
+      <div class="card" data-pp-item data-cat="Instant Deals" data-search="lxme instant deals hi! 👋
+check out *lxme* – a smart money app for women💜
+
+💰 earn free digital gold on upi spends
+📈 expert-picked mutual funds &amp; sips
+📊 easy budgeting &amp; expense tracking
+
+start your financial freedom journey today">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">LXME</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Instant Deals</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹100</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹100</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Hi! 👋
+        <p style="font-size:13px;">Hi! 👋
 Check out *LXME* – a smart money app for women💜
 
 💰 Earn FREE Digital Gold on UPI spends
@@ -600,96 +675,193 @@ Check out *LXME* – a smart money app for women💜
 
 S...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*LXME*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Hi!%20%F0%9F%91%8B%0D%0ACheck%20out%20*LXME*%20%E2%80%93%20a%20smart%20money%20app%20for%20women%F0%9F%92%9C%0D%0A%0D%0A%F0%9F%92%B0%20Earn%20FREE%20Digital%20Gold%20on%20UPI%20spends%0D%0A%F0%9F%93%88%20Expert-picked%20Mutual%20Funds%20%26%20SIPs%0D%0A%F0%9F%93%8A%20Easy%20budgeting%20%26%20expense%20tracking%0D%0A%0D%0AStart%20your%20financial%20freedom%20journey%20today%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fsales.gromo.in%2Flu%2FLa9ZuQxlkM%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://sales.gromo.in/lu/La9ZuQxlkM" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/lxme.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*LXME*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Instant%20Deals%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9100%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Hi!%20%F0%9F%91%8B%0D%0ACheck%20out%20*LXME*%20%E2%80%93%20a%20smart%20money%20app%20for%20women%F0%9F%92%9C%0D%0A%0D%0A%F0%9F%92%B0%20Earn%20FREE%20Digital%20Gold%20on%20UPI%20spends%0D%0A%F0%9F%93%88%20Expert-picked%20Mutual%20Funds%20%26%20SIPs%0D%0A%F0%9F%93%8A%20Easy%20budgeting%20%26%20expense%20tracking%0D%0A%0D%0AStart%20your%20financial%20freedom%20journey%20today%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Flxme.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Airtel Postpaid</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="airtel postpaid upi payment apps i’ve got you a gift - ₹200 off🎁 
+
+use my referral link u.airtel.in/4vqug9,  and save ₹200 when you join. 
+
+enjoy no daily data limit, amazon prime and disney+ hotstar subscriptions with airtel postpaid. 
+
+get home delivery of sim at no extra cost 
+go for it now!">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Airtel Postpaid</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹200</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹200</span>
         </div>
-        <p style="font-size:13px;color:#475569;">I’ve got you a gift - ₹200 off🎁 
+        <p style="font-size:13px;">I’ve got you a gift - ₹200 off🎁 
 
 Use my referral link u.airtel.in/4VQUg9,  and save ₹200 when you join. 
 
 Enjoy no daily data limit, Amazon Prime and Disney+ Hotstar subscription...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Postpaid*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B9200%20off%F0%9F%8E%81%20%0A%0AUse%20my%20referral%20link%20u.airtel.in%2F4VQUg9%2C%20%20and%20save%20%E2%82%B9200%20when%20you%20join.%20%0A%0AEnjoy%20no%20daily%20data%20limit%2C%20Amazon%20Prime%20and%20Disney%2B%20Hotstar%20subscriptions%20with%20Airtel%20Postpaid.%20%0A%0AGet%20home%20delivery%20of%20SIM%20at%20no%20extra%20cost%20%0AGo%20for%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20u.airtel.in%2F4VQUg9%2C%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="u.airtel.in/4VQUg9," target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/airtel-postpaid.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Postpaid*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B9200%20off%F0%9F%8E%81%20%0A%0AUse%20my%20referral%20link%20u.airtel.in%2F4VQUg9%2C%20%20and%20save%20%E2%82%B9200%20when%20you%20join.%20%0A%0AEnjoy%20no%20daily%20data%20limit%2C%20Amazon%20Prime%20and%20Disney%2B%20Hotstar%20subscriptions%20with%20Airtel%20Postpaid.%20%0A%0AGet%20home%20delivery%20of%20SIM%20at%20no%20extra%20cost%20%0AGo%20for%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fairtel-postpaid.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Rapido Ride App</h3>
+      <div class="card" data-pp-item data-cat="Ride" data-search="rapido ride app ride join millions of users in 100+ cities &amp; ride with rapido every day!
+
+get guaranteed ₹15 cashback &amp; discounts on bike-taxi or auto rides.
+
+use referral code cfijz0l &amp; get cashback on your first ride today.
+
+enjoy low-price, comfortable &amp; quick rides anytime, anywhere!
+
+ download the app at https://m.rapido.cc/ewte/irojq0fa">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Rapido Ride App</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 Ride</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹15</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹15</span>
         </div>
-        <p style="font-size:13px;color:#475569;">Join millions of users in 100+ cities &amp; ride with Rapido every day!
+        <p style="font-size:13px;">Join millions of users in 100+ cities &amp; ride with Rapido every day!
 
 Get guaranteed ₹15 cashback &amp; discounts on Bike-Taxi or Auto rides.
 
 Use referral code CFIJZ0L &amp; get cashback o...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Rapido%20Ride%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Ride%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B915%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Join%20millions%20of%20users%20in%20100%2B%20cities%20%26%20ride%20with%20Rapido%20every%20day!%0A%0AGet%20guaranteed%20%E2%82%B915%20cashback%20%26%20discounts%20on%20Bike-Taxi%20or%20Auto%20rides.%0A%0AUse%20referral%20code%20CFIJZ0L%20%26%20get%20cashback%20on%20your%20first%20ride%20TODAY.%0A%0AEnjoy%20low-price%2C%20comfortable%20%26%20quick%20rides%20anytime%2C%20anywhere!%0A%0A%20Download%20the%20app%20at%20https%3A%2F%2Fm.rapido.cc%2FEwte%2Firojq0fa%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fm.rapido.cc%2FEwte%2Firojq0fa%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="https://m.rapido.cc/Ewte/irojq0fa" target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/rapido-ride-app.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Rapido%20Ride%20App*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20Ride%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B915%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20Join%20millions%20of%20users%20in%20100%2B%20cities%20%26%20ride%20with%20Rapido%20every%20day!%0A%0AGet%20guaranteed%20%E2%82%B915%20cashback%20%26%20discounts%20on%20Bike-Taxi%20or%20Auto%20rides.%0A%0AUse%20referral%20code%20CFIJZ0L%20%26%20get%20cashback%20on%20your%20first%20ride%20TODAY.%0A%0AEnjoy%20low-price%2C%20comfortable%20%26%20quick%20rides%20anytime%2C%20anywhere!%0A%0A%20Download%20the%20app%20at%20https%3A%2F%2Fm.rapido.cc%2FEwte%2Firojq0fa%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Frapido-ride-app.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
-      <div class="card">
-        <h3 style="color:#0f172a;font-size:16px;margin-bottom:6px;">Airtel Black</h3>
+      <div class="card" data-pp-item data-cat="UPI Payment Apps" data-search="airtel black upi payment apps i’ve got you a gift - ₹200 off🎁 
+
+just use my referral link u.airtel.in/ra9utq,  save ₹200 when you join. 
+
+enjoy freedom from multiple bills, 24x7 customer support &amp; priority resolution with the all-in-one airtel black. 
+
+go for it now!">
+        <h3 style="color:var(--heading);font-size:16px;margin-bottom:6px;">Airtel Black</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
           <span class="chip">📂 UPI Payment Apps</span>
-          <span class="chip" style="background:#dcfce7;color:#16a34a;">💰 Earn up to ₹200</span>
+          <span class="chip" style="background:var(--green-bg);color:var(--green);">💰 Earn up to ₹200</span>
         </div>
-        <p style="font-size:13px;color:#475569;">I’ve got you a gift - ₹200 off🎁 
+        <p style="font-size:13px;">I’ve got you a gift - ₹200 off🎁 
 
 Just use my referral link u.airtel.in/Ra9UtQ,  save ₹200 when you join. 
 
 Enjoy freedom from multiple bills, 24x7 customer support &amp; priority res...</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Black*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B9200%20off%F0%9F%8E%81%20%0A%0AJust%20use%20my%20referral%20link%20u.airtel.in%2FRa9UtQ%2C%20%20save%20%E2%82%B9200%20when%20you%20join.%20%0A%0AEnjoy%20freedom%20from%20multiple%20bills%2C%2024x7%20customer%20support%20%26%20priority%20resolution%20with%20the%20all-in-one%20Airtel%20Black.%20%0A%0AGo%20for%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20u.airtel.in%2FRa9UtQ%2C%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" class="btn-sm green">💬 Share on WhatsApp</a>
-          <a href="u.airtel.in/Ra9UtQ," target="_blank" class="btn-sm">🔗 Refer Now</a>
+          <a href="/refer-and-earn/airtel-black.html" class="btn-sm">🚀 Apply Now</a>
+          <a href="https://wa.me/?text=%F0%9F%94%A5%20*Airtel%20Black*%20%F0%9F%94%A5%0A%F0%9F%93%82%20Category%3A%20UPI%20Payment%20Apps%0A%F0%9F%92%B0%20Payout%3A%20Upto%20%E2%82%B9200%20%2F%20lead%0A%0A%F0%9F%93%9D%20Details%3A%20I%E2%80%99ve%20got%20you%20a%20gift%20-%20%E2%82%B9200%20off%F0%9F%8E%81%20%0A%0AJust%20use%20my%20referral%20link%20u.airtel.in%2FRa9UtQ%2C%20%20save%20%E2%82%B9200%20when%20you%20join.%20%0A%0AEnjoy%20freedom%20from%20multiple%20bills%2C%2024x7%20customer%20support%20%26%20priority%20resolution%20with%20the%20all-in-one%20Airtel%20Black.%20%0A%0AGo%20for%20it%20Now!%0A%0A%F0%9F%94%97%20Apply%20here%3A%20https%3A%2F%2Fportal-one-silk.vercel.app%2Frefer-and-earn%2Fairtel-black.html%0A%0AJoin%20the%20Public%20Portal%20-%20Refer%20%26%20Earn%20to%20start%20earning%20today!" target="_blank" rel="noopener" class="btn-sm green">💬 Share on WhatsApp</a>
         </div>
       </div>
     
+    <p class="muted-center" data-pp-empty hidden>No referral services in this category.</p>
 
     <div class="card faq" style="margin-top:24px;">
       <h2>❓ Frequently Asked Questions</h2>
-      <div class="faq-item"><strong>How do I start referring?</strong><p>Open the app → go to Refer &amp; Earn → browse available services → share the referral link with your friends.</p></div><div class="faq-item"><strong>How much can I earn?</strong><p>You can earn up to ₹10,933 by referring across all available services.</p></div><div class="faq-item"><strong>When do I get paid?</strong><p>Payouts are credited to your wallet once your referral lead is approved by the service provider.</p></div><div class="faq-item"><strong>How can I track my leads?</strong><p>Use the &quot;Track Lead&quot; feature in the app — enter your lead ID or view all submissions under My Earnings.</p></div><div class="faq-item"><strong>What are the lead statuses?</strong><p>Each referral goes through: Pending → Approved or Rejected. You will be notified on status changes.</p></div><div class="faq-item"><strong>Is there a limit on referrals?</strong><p>No limit! Refer as many times as you want across all services.</p></div>
+      
+    <div class="faq-item">
+      <strong>How do I start referring?</strong>
+      <p>Open the app → go to Refer &amp; Earn → browse available services → share the referral link with your friends.</p>
     </div>
+  
+    <div class="faq-item">
+      <strong>How much can I earn?</strong>
+      <p>You can earn up to ₹10,933 by referring across all available services.</p>
+    </div>
+  
+    <div class="faq-item">
+      <strong>When do I get paid?</strong>
+      <p>Payouts are credited to your wallet once your referral lead is approved by the service provider.</p>
+    </div>
+  
+    <div class="faq-item">
+      <strong>How can I track my leads?</strong>
+      <p>Use the &quot;Track Lead&quot; feature in the app — enter your lead ID or view all submissions under My Earnings.</p>
+    </div>
+  
+    <div class="faq-item">
+      <strong>What are the lead statuses?</strong>
+      <p>Each referral goes through: Pending → Approved or Rejected. You will be notified on status changes.</p>
+    </div>
+  
+    <div class="faq-item">
+      <strong>Is there a limit on referrals?</strong>
+      <p>No limit! Refer as many times as you want across all services.</p>
+    </div>
+  
+    </div>
+  </main>
 
-    
-    <div class="footer">
-      <p>© 2026 Public Portal. All Rights Reserved.</p>
-      <p style="margin-top: 4px; font-size: 12px; color: #cbd5e1;">
-        Public Portal is an independent private service provider. Not affiliated with any government entity.
-      </p>
+  
+  <section class="pp-app-banner">
+    <div class="pp-app-logo"><img src="/assets/assets/images/app_logo.png" alt="Public Portal" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/icons/Icon-192.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"><span class="pp-logo-fb">P</span></div>
+    <h3>Visit Our Mobile App</h3>
+    <p>Play Store se download karo — faster &amp; offline-friendly</p>
+    <a class="pp-play-btn" href="https://play.google.com/store/apps/details?id=com.publicportal.gms" target="_blank" rel="noopener">▶ Visit Play Store</a>
+  </section>
+
+  <section class="pp-reviews" id="ppReviews" hidden>
+    <div class="pp-sec-head">
+      <div>
+        <h2>Customer Reviews</h2>
+        <div class="pp-rating"><span class="pp-stars">★</span><b id="ppRvAvg">0.0</b><span>· <span id="ppRvCount">0</span> reviews on Play Store</span></div>
+      </div>
+      <a class="btn-sm" href="https://play.google.com/store/apps/details?id=com.publicportal.gms" target="_blank" rel="noopener">See All</a>
     </div>
-  
+    <div class="pp-arrows"><button type="button" class="pp-arrow" data-rv-dir="-1" aria-label="Previous">◀</button><button type="button" class="pp-arrow" data-rv-dir="1" aria-label="Next">▶</button></div>
+    <div class="pp-rv-row" id="ppRvRow"></div>
+  </section>
+
+  <section class="pp-coverage">
+    <h2>🇮🇳 Pan-India Coverage</h2>
+    <p>We provide Government &amp; Private Services covering every state, UT, and major city across India.</p>
+    <div class="pp-stats">
+      <div class="pp-stat"><b>28</b><span>States</span></div>
+      <div class="pp-stat"><b>8</b><span>Union Territories</span></div>
+      <div class="pp-stat"><b>10,000+</b><span>Services</span></div>
+    </div>
+    <div class="pp-states"><a href="/search.html?q=Andhra%20Pradesh">📍 Andhra Pradesh</a><a href="/search.html?q=Arunachal%20Pradesh">📍 Arunachal Pradesh</a><a href="/search.html?q=Assam">📍 Assam</a><a href="/search.html?q=Bihar">📍 Bihar</a><a href="/search.html?q=Chhattisgarh">📍 Chhattisgarh</a><a href="/search.html?q=Goa">📍 Goa</a><a href="/search.html?q=Gujarat">📍 Gujarat</a><a href="/search.html?q=Haryana">📍 Haryana</a><a href="/search.html?q=Himachal%20Pradesh">📍 Himachal Pradesh</a><a href="/search.html?q=Jharkhand">📍 Jharkhand</a><a href="/search.html?q=Karnataka">📍 Karnataka</a><a href="/search.html?q=Kerala">📍 Kerala</a><a href="/search.html?q=Madhya%20Pradesh">📍 Madhya Pradesh</a><a href="/search.html?q=Maharashtra">📍 Maharashtra</a><a href="/search.html?q=Manipur">📍 Manipur</a><a href="/search.html?q=Meghalaya">📍 Meghalaya</a><a href="/search.html?q=Mizoram">📍 Mizoram</a><a href="/search.html?q=Nagaland">📍 Nagaland</a><a href="/search.html?q=Odisha">📍 Odisha</a><a href="/search.html?q=Punjab">📍 Punjab</a><a href="/search.html?q=Rajasthan">📍 Rajasthan</a><a href="/search.html?q=Sikkim">📍 Sikkim</a><a href="/search.html?q=Tamil%20Nadu">📍 Tamil Nadu</a><a href="/search.html?q=Telangana">📍 Telangana</a><a href="/search.html?q=Tripura">📍 Tripura</a><a href="/search.html?q=Uttar%20Pradesh">📍 Uttar Pradesh</a><a href="/search.html?q=Uttarakhand">📍 Uttarakhand</a><a href="/search.html?q=West%20Bengal">📍 West Bengal</a><a href="/search.html?q=Andaman%20and%20Nicobar%20Islands">📍 Andaman and Nicobar Islands</a><a href="/search.html?q=Chandigarh">📍 Chandigarh</a><a href="/search.html?q=Dadra%20and%20Nagar%20Haveli%20and%20Daman%20and%20Diu">📍 Dadra and Nagar Haveli and Daman and Diu</a><a href="/search.html?q=Delhi">📍 Delhi</a><a href="/search.html?q=Jammu%20and%20Kashmir">📍 Jammu and Kashmir</a><a href="/search.html?q=Ladakh">📍 Ladakh</a><a href="/search.html?q=Lakshadweep">📍 Lakshadweep</a><a href="/search.html?q=Puducherry">📍 Puducherry</a></div>
+    <span class="pp-pill">✨ Total 10,000+ Services Available Across India</span>
+  </section>
+
+  <section class="pp-contact">
+    <h2>Official Help &amp; Support Center</h2>
+    <div class="pp-contact-row">
+      <a href="tel:+917276263372">📱 +91 7276263372</a>
+      <a href="https://wa.me/917276263372" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="mailto:gmshelpcenter@gmail.com">✉️ gmshelpcenter@gmail.com</a>
+    </div>
+  </section>
+
+  <footer class="pp-footer">
+    <div class="pp-foot-grid">
+      <div>
+        <div class="pp-foot-brand"><span class="pp-logo-box"><img src="/assets/assets/images/app_logo.png" alt="Public Portal" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/icons/Icon-192.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"><span class="pp-logo-fb">P</span></span>Public Portal</div>
+        <p class="pp-foot-about">Welcome to Public Portal: Digital Seva Assistant, 1000+ Govt Services &amp; Schemes, Tax Utilities, Daily Shopping Deals &amp; PDF Master—your secure independent facilitation platform. Get guidance for Citizen Services, daily savings, and essential utility tools.</p>
+        <p class="pp-foot-disc">■ MANDATORY LEGAL DISCLAIMER
+Public Portal is a PRIVATE INDEPENDENT FACILITATION PLATFORM. It is NOT an official government application and is NOT affiliated with, endorsed by, or representing any government entity (such as EPFO, Income Tax Dept, UIDAI, NSDL, ECI, or RTO). We offer informational guidance based on public data.</p>
+      </div>
+      <div class="pp-foot-links">
+        <h4>Quick Links</h4>
+        <a href="/about.html">About Us</a>
+        <a href="/price-chart.html">Price Chart</a>
+        <a href="/sitemap.html">Sitemap</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="https://play.google.com/store/apps/details?id=com.publicportal.gms" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <div>
+        <h4>Connect With Us</h4>
+        <div class="pp-social"><a href="https://youtu.be/h_oga5_J-NE?si=g_5mUDDSM1rBHPX7" target="_blank" rel="noopener" title="How to Use App" aria-label="How to Use App" style="color:#FF0000">▶</a><a href="https://share.google/2Wr3bIvwUiP98KrDS" target="_blank" rel="noopener" title="Google Business" aria-label="Google Business" style="color:#4285F4">💼</a><a href="https://www.facebook.com/share/1aAvfzMFVR/" target="_blank" rel="noopener" title="Facebook Page" aria-label="Facebook Page" style="color:#1877F2">f</a><a href="https://youtube.com/@public-portal?si=j1deGdF6jNubnBJg" target="_blank" rel="noopener" title="YouTube Channel" aria-label="YouTube Channel" style="color:#FF0000">▶</a><a href="https://t.me/NewPublicPortal" target="_blank" rel="noopener" title="Telegram Channel" aria-label="Telegram Channel" style="color:#0088CC">✈</a><a href="https://chat.whatsapp.com/JdKoO0aGzgCIqCBr6Gyzvp?mode=wwt" target="_blank" rel="noopener" title="WhatsApp Group" aria-label="WhatsApp Group" style="color:#25D366">👥</a><a href="https://whatsapp.com/channel/0029VbBpgWQKAwEexhXQET2K" target="_blank" rel="noopener" title="WhatsApp Channel" aria-label="WhatsApp Channel" style="color:#25D366">📢</a><a href="https://www.instagram.com/gmscsc/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram" style="color:#E4405F">📷</a><a href="https://x.com/1gmscscL" target="_blank" rel="noopener" title="Twitter (X)" aria-label="Twitter (X)" style="color:#000000">𝕏</a><a href="https://chat.whatsapp.com/I1wP94MLobI2UtWll5Jucs" target="_blank" rel="noopener" title="WhatsApp Community" aria-label="WhatsApp Community" style="color:#25D366">👪</a><a href="https://in.pinterest.com/1gmscsc/" target="_blank" rel="noopener" title="Pinterest" aria-label="Pinterest" style="color:#E60023">📌</a><a href="https://in.linkedin.com/in/golden-services-71347a255" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn" style="color:#0A66C2">in</a><a href="#" data-soon="Snapchat" title="Snapchat" aria-label="Snapchat" style="color:#FFC107">👻</a><a href="https://www.reddit.com/user/Public-Portal/" target="_blank" rel="noopener" title="Reddit" aria-label="Reddit" style="color:#FF4500">R</a><a href="https://www.threads.com/@gmscsc" target="_blank" rel="noopener" title="Threads" aria-label="Threads" style="color:#000000">@</a><a href="https://www.quora.com/profile/Public-Portal" target="_blank" rel="noopener" title="Quora" aria-label="Quora" style="color:#A82400">Q</a><a href="#" data-soon="Tumblr" title="Tumblr" aria-label="Tumblr" style="color:#36465D">t</a><a href="https://play.google.com/store/apps/details?id=com.publicportal.gms" target="_blank" rel="noopener" title="Rate Us" aria-label="Rate Us" style="color:#FFC107">★</a></div>
+      </div>
+    </div>
+    <div class="pp-copy">© 2018–2026 Public Portal. All Rights Reserved.</div>
+  </footer>
+
+  <div class="pp-fabs">
+    <a class="pp-fab wa" href="https://wa.me/917276263372?text=Hi%2C%20I%20need%20help%20with%20your%20services." target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+    <button type="button" class="pp-fab top" id="ppTop" aria-label="Back to top" hidden>↑</button>
   </div>
-  
-    <script>
-      document.querySelector('.nav-mobile-toggle button')?.addEventListener('click', function() {
-        document.querySelector('.nav-links').classList.toggle('active');
-      });
-      document.querySelector('.lang-btn')?.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const dropdown = this.closest('.language-dropdown');
-        const options = dropdown.querySelector('.lang-options');
-        if (options.style.display === 'block') {
-          options.style.display = 'none';
-        } else {
-          options.style.display = 'block';
-        }
-      });
-      document.addEventListener('click', function() {
-        document.querySelectorAll('.lang-options').forEach(el => el.style.display = 'none');
-      });
-    </script>
-  
+
+  <script src="/nav-data.js?v=1795422127546"></script>
+  <script src="/pp-site.js?v=1795422127546"></script>
 </body>
 </html>
