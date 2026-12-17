@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Convert HEIF/HEIC to JPG">
   
   <script>(function(){try{var v=localStorage.getItem('flutter.user_theme_mode');document.documentElement.setAttribute('data-theme',v==='true'?'dark':'light');}catch(e){}})();</script>
-  <link rel="stylesheet" href="/pp-site.css?v=1796825042858">
+  <link rel="stylesheet" href="/pp-site.css?v=1797509797661">
 </head>
 <body>
   
@@ -87,11 +87,16 @@
       <p>Convert HEIF/HEIC to JPG</p>
     </div>
 
-    <div style="text-align:center;margin:30px 0;">
-      <p style="color:var(--muted);margin-bottom:16px;">Use HEIF to JPG directly through the Public Portal app.</p>
-      <a href="/?tool=heif-to-jpg" class="btn-app">🚀 Open Tool on Public Portal</a>
-      <p style="margin-top:12px;font-size:13px;color:var(--soft);">Available on Web &amp; Android App</p>
+    <!-- Working tool: the same Public Portal tool screen runs here (app loads /?tool=<slug>) -->
+    <div class="card" style="padding:0;overflow:hidden;position:relative;margin:30px 0 10px;">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;">⏳ Loading HEIF to JPG...</div>
+      <iframe src="/?tool=heif-to-jpg" title="HEIF to JPG" loading="lazy" allow="camera; clipboard-write; fullscreen" style="position:relative;display:block;width:100%;height:min(88vh,860px);min-height:560px;border:0;background:transparent;"></iframe>
     </div>
+    <p style="text-align:center;margin:0 0 24px;font-size:13px;color:var(--soft);">
+      <a href="/?tool=heif-to-jpg" style="color:var(--p);font-weight:600;">⛶ Open HEIF to JPG in full screen</a>
+      &nbsp;·&nbsp; Files are processed on your device.
+    </p>
+    <noscript><p style="text-align:center;margin:20px 0;"><a href="/?tool=heif-to-jpg" class="btn-app">🚀 Open HEIF to JPG</a></p></noscript>
 
     <div class="card faq">
       <h2>❓ Frequently Asked Questions</h2>
@@ -103,7 +108,7 @@
   
     <div class="faq-item">
       <strong>How to use HEIF to JPG?</strong>
-      <p>Click the &quot;Open Tool&quot; button above, select your file and the tool will process it instantly on your device.</p>
+      <p>Select your file in the tool box on this page and the tool will process it instantly on your device.</p>
     </div>
   
     <div class="faq-item">
@@ -200,7 +205,7 @@ Public Portal is a PRIVATE INDEPENDENT FACILITATION PLATFORM. It is NOT an offic
     <button type="button" class="pp-fab top" id="ppTop" aria-label="Back to top" hidden>↑</button>
   </div>
 
-  <script src="/nav-data.js?v=1796825042858"></script>
-  <script src="/pp-site.js?v=1796825042858"></script>
+  <script src="/nav-data.js?v=1797509797661"></script>
+  <script src="/pp-site.js?v=1797509797661"></script>
 </body>
 </html>
